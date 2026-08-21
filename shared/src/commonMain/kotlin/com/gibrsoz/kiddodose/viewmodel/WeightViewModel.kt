@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 class WeightViewModel(private val appPrefs: AppPrefs) : ViewModel() {
 
@@ -31,8 +32,9 @@ class WeightViewModel(private val appPrefs: AppPrefs) : ViewModel() {
     }
 
     fun setWeight(weightKg: Double) {
-        _weightKg.value = weightKg
-        viewModelScope.launch { appPrefs.setWeightKg(weightKg.toFloat()) }
+        val rounded = (weightKg * 10).roundToInt() / 10.0
+        _weightKg.value = rounded
+        viewModelScope.launch { appPrefs.setWeightKg(rounded.toFloat()) }
     }
 
     fun adjust(delta: Double) = setWeight((_weightKg.value + delta).coerceIn(1.0, 50.0))
