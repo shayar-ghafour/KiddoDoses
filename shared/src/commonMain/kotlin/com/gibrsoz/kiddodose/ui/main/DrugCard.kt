@@ -62,7 +62,7 @@ fun DrugCard(
                         .weight(1f)
                         .padding(horizontal = 4.dp)
                 ) {
-                    Text(drug.displayName, style = MaterialTheme.typography.titleMedium)
+                    Text((drug.displayName + " ${drug.concentrations.firstOrNull()?.display}"), style = MaterialTheme.typography.titleMedium)
                     Text(
                         text = doseSummary(result),
                         style = MaterialTheme.typography.bodyMedium,

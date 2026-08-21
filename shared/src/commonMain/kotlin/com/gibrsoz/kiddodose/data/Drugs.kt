@@ -294,27 +294,27 @@ val allDrugs: List<Drug> = listOf(
     // 🍼 SYRUPS & SUSPENSIONS — Non-antibiotic oral medications
     // =========================================================================
 
-    Drug(
-        id = "adol_120",
-        genericName = "Paracetamol (Acetaminophen)",
-        brandName = "Adol",
-        category = DrugCategory.SYRUP,
-        form = DrugForm.SYRUP,
-        concentrations = listOf(Concentration(120.0, "mg", 5.0, "ml")),
-        dosingType = DosingType.BOTH,
-        weightDose = WeightDose(10.0, 15.0),
-        maxDoseMg = 60.0,  // per kg per day
-        maxDosePerDay = true,
-        ageDoses = listOf(
-            AgeDose("3-6 months", 3, 6, 2.5),
-            AgeDose("6-12 months", 6, 12, 5.0),
-            AgeDose("1-3 years", 12, 36, 5.0),
-            AgeDose("3-6 years", 36, 72, 7.5)
-        ),
-        route = "Oral",
-        frequency = "Every 4-6 hours",
-        notes = "Max 4 doses per day. Do not exceed 60 mg/kg/day. Infant concentration."
-    ),
+//    Drug(
+//        id = "adol_120",
+//        genericName = "Paracetamol (Acetaminophen)",
+//        brandName = "Adol",
+//        category = DrugCategory.SYRUP,
+//        form = DrugForm.SYRUP,
+//        concentrations = listOf(Concentration(120.0, "mg", 5.0, "ml")),
+//        dosingType = DosingType.BOTH,
+//        weightDose = WeightDose(10.0, 15.0),
+//        maxDoseMg = 60.0,  // per kg per day
+//        maxDosePerDay = true,
+//        ageDoses = listOf(
+//            AgeDose("3-6 months", 3, 6, 2.5),
+//            AgeDose("6-12 months", 6, 12, 5.0),
+//            AgeDose("1-3 years", 12, 36, 5.0),
+//            AgeDose("3-6 years", 36, 72, 7.5)
+//        ),
+//        route = "Oral",
+//        frequency = "Every 4-6 hours",
+//        notes = "Max 4 doses per day. Do not exceed 60 mg/kg/day. Infant concentration."
+//    ),
 
     Drug(
         id = "adol_125",
@@ -325,7 +325,7 @@ val allDrugs: List<Drug> = listOf(
         concentrations = listOf(Concentration(125.0, "mg", 5.0, "ml")),
         dosingType = DosingType.WEIGHT_BASED,
         weightDose = WeightDose(10.0, 15.0),
-        maxDoseMg = 60.0,
+        maxDoseMg = 325.0,
         maxDosePerDay = true,
         route = "Oral",
         frequency = "Every 4-6 hours",
@@ -341,7 +341,7 @@ val allDrugs: List<Drug> = listOf(
         concentrations = listOf(Concentration(250.0, "mg", 5.0, "ml")),
         dosingType = DosingType.WEIGHT_BASED,
         weightDose = WeightDose(10.0, 15.0),
-        maxDoseMg = 1000.0,
+        maxDoseMg = 500.0,
         maxDosePerDay = true,
         route = "Oral",
         frequency = "Every 4-6 hours",
