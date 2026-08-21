@@ -1,0 +1,146 @@
+package com.gibrsoz.kiddodose.ui.settings
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.gibrsoz.kiddodose.viewmodel.SettingsViewModel
+import org.koin.compose.viewmodel.koinViewModel
+
+@Composable
+fun SettingsScreen(
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val settingsViewModel: SettingsViewModel = koinViewModel()
+    val themeMode by settingsViewModel.themeMode.collectAsState()
+    val notificationsEnabled by settingsViewModel.notificationsEnabled.collectAsState()
+
+    Scaffold(
+        topBar = {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 4.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                IconButton(onClick = onBack) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                }
+                Text(
+                    text = "Settings",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        }
+    ) { innerPadding ->
+        Column(
+            modifier = modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 16.dp, vertical = 8.dp)
+        ) {
+            SectionLabel("Theme")
+            SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                ThemeOptions.forEachIndexed { index, (value, label) ->
+                    SegmentedButton(
+                        selected = themeMode == value,
+                        onClick = { settingsViewModel.setThemeMode(value) },
+                        shape = SegmentedButtonDefaults.itemShape(index = index, count = ThemeOptions.size)
+                    ) {
+                        Text(label)
+                    }
+                }
+            }
+
+            SectionLabel("Notifications")
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text("Notifications", style = MaterialTheme.typography.bodyLarge)
+                    Text(
+                        text = "App update alerts",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Switch(
+                    checked = notificationsEnabled,
+                    onCheckedChange = settingsViewModel::setNotificationsEnabled
+                )
+            }
+
+            HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
+
+            SectionLabel("About")
+            Text("KiddoDose v1.0.0", style = MaterialTheme.typography.bodyLarge)
+            Text(
+                text = "Reverse-engineered from Pediatric Dose Calculator by Ehab Ahmed.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
+            SectionLabel("Contact")
+            Text("Telegram", style = MaterialTheme.typography.bodyMedium)
+            Text("Facebook", style = MaterialTheme.typography.bodyMedium)
+            Text("Instagram", style = MaterialTheme.typography.bodyMedium)
+
+            SectionLabel("Open Source Licenses")
+            Text(
+                text = "Built with Kotlin, Compose Multiplatform, Material 3, Koin, " +
+                    "JetBrains Navigation3, and DataStore.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
+            SectionLabel("Disclaimer")
+            Text(
+                text = "Not for clinical use. Always verify with a qualified healthcare professional.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
+private val ThemeOptions = listOf(
+    "system" to "System",
+    "light" to "Light",
+    "dark" to "Dark"
+)
+
+@Composable
+private fun SectionLabel(text: String) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.padding(top = 12.dp, bottom = 4.dp)
+    )
+}
