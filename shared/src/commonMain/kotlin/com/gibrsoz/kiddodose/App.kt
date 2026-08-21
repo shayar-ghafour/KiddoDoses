@@ -1,15 +1,23 @@
 package com.gibrsoz.kiddodose
 
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import com.gibrsoz.kiddodose.di.appModule
+import com.gibrsoz.kiddodose.navigation.AppNavigation
+import com.gibrsoz.kiddodose.ui.theme.KiddoDoseTheme
+import com.gibrsoz.kiddodose.viewmodel.SettingsViewModel
+import org.koin.compose.KoinApplication
+import org.koin.compose.viewmodel.koinViewModel
+import org.koin.dsl.koinConfiguration
 
 @Composable
 fun App() {
-    MaterialTheme {
-        Surface(modifier = Modifier.fillMaxSize()) {
+    KoinApplication(configuration = koinConfiguration { modules(appModule) }) {
+        val settingsViewModel: SettingsViewModel = koinViewModel()
+        val themeMode by settingsViewModel.themeMode.collectAsState()
+        KiddoDoseTheme(themeMode = themeMode) {
+            AppNavigation()
         }
     }
 }
