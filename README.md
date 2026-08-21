@@ -1,31 +1,60 @@
-This is a Kotlin Multiplatform project targeting Android, iOS.
+# Kiddo Doses
 
-* [/iosApp](./iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+A **Kotlin Multiplatform** pediatric dose calculator app for Android & iOS.
 
-* [/shared](./shared/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./shared/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./shared/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./shared/src/jvmMain/kotlin)
-    folder is the appropriate location.
+Built from reverse-engineered data from the Pediatric Dose Calculator APK by Ehab Ahmed.
 
-### Running the apps
+## Features
 
-Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
+- **~60 drugs** across 3 categories: Antibiotics, Syrups, Injections
+- **Live dose calculation** — enter weight once, see all doses instantly
+- **Weight + Age-based** dosing support
+- **Search & Filter** — find drugs fast
+- **Favorites** — pin frequently used drugs to top
+- **Dark/Light** theme
+- **Expandable drug cards** — tap for details, notes, and administration instructions
+- **Push notifications** — app updates and alerts
 
-- Android app: `./gradlew :androidApp:assembleDebug`
-- iOS app: open the [/iosApp](./iosApp) directory in Xcode and run it from there.
+## Tech Stack
 
-### Running tests
+| Layer | Choice |
+|-------|--------|
+| UI | Compose Multiplatform |
+| Navigation | Nav3 |
+| DI | Koin |
+| State | StateFlow + MutableStateFlow |
+| Persistence | DataStore |
+| Notifications | KMPNotifier |
 
-Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
+## Project Structure
 
-- Android tests: `./gradlew :shared:testAndroidHostTest`
-- iOS tests: `./gradlew :shared:iosSimulatorArm64Test`
+```
+com.kiddodoses/
+├── data/
+│   ├── Drugs.kt          ← All ~60 drugs (hardcoded)
+│   ├── Calculator.kt     ← Dose calculation engine
+│   └── models/           ← Drug, DoseResult, DrugSection, etc.
+├── ui/
+│   ├── theme/            ← Material 3 colors
+│   ├── main/             ← MainScreen, DrugCard, WeightInput, etc.
+│   ├── settings/         ← SettingsScreen
+│   └── components/       ← Shared composables
+├── viewmodel/            ← Multi-ViewModel architecture
+├── navigation/           ← Nav3 setup
+└── di/                   ← Koin modules
+```
+
+## Screens
+
+| Screen | Route | Content |
+|--------|-------|---------|
+| **MainScreen** | `/` | Weight input, search, filter chips, drug list |
+| **SettingsScreen** | `/settings` | Theme, notifications, about, contact |
+
+## Origin
+
+Reverse-engineered from `appinventor.ai_Ehab_think.ehab15` (Pediatric Dose Calculator v1.0.5 by Ehab Ahmed).
 
 ---
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+*Not for clinical use. Always verify with a qualified healthcare professional.*
