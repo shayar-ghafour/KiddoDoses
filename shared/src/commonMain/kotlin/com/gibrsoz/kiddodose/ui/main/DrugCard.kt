@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
@@ -14,6 +15,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -63,11 +65,19 @@ fun DrugCard(
                         .padding(horizontal = 4.dp)
                 ) {
                     Text((drug.displayName + " ${drug.concentrations.firstOrNull()?.display}"), style = MaterialTheme.typography.titleMedium)
-                    Text(
-                        text = doseSummary(result),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.primary
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        if (result.ageBased) {
+                            AgeTag()
+                        }
+                        Text(
+                            text = doseSummary(result),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
                     Text(
                         text = drug.genericName,
                         style = MaterialTheme.typography.bodySmall,
@@ -94,6 +104,21 @@ fun DrugCard(
     }
 }
 
+@Composable
+private fun AgeTag() {
+    Surface(
+        shape = RoundedCornerShape(4.dp),
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+    ) {
+        Text(
+            text = "Age",
+            style = MaterialTheme.typography.labelSmall,
+            modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
+        )
+    }
+}
+
 private fun doseSummary(result: DoseResult): String {
     val mg = result.totalMg
     if (result == DoseResult.EMPTY || mg == null) return "No dose data"
@@ -111,7 +136,11 @@ private fun DrugCardDetails(drug: Drug, result: DoseResult) {
         }
         val mg = result.totalMg
         if (result != DoseResult.EMPTY && mg != null) {
-            val source = result.dosingLabel?.removePrefix("Age: ") ?: "Weight-based"
+            val source = if (result.ageBased) {
+                result.dosingLabel?.removePrefix("Age: ") ?: "Age-based"
+            } else {
+                "Weight-based"
+            }
             DetailRow(label = "Dose", value = source)
             DetailRow(label = "Volume", value = "${formatNumber(result.volumeMl)} ml (${formatNumber(mg)} mg)")
             if (result.maxDoseApplied) {
@@ -151,7 +180,7 @@ private fun DetailRow(label: String, value: String) {
 @Composable
 private fun CopyResultButton(drug: Drug, result: DoseResult) {
     val clipboard = LocalClipboardManager.current
-    OutlinedButton(onClick = { clipboard.setText(AnnotatedString(copyText(drug, result))) }) {
+    OutlinedButton(modifier = Modifier.fillMaxWidth(), onClick = { clipboard.setText(AnnotatedString(copyText(drug, result))) }) {
         Text("Copy Result")
     }
 }

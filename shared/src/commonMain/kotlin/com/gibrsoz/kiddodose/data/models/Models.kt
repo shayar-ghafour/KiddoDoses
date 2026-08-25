@@ -99,7 +99,8 @@ data class DoseResult(
     val totalMg: Double? = null,
     val volumeMl: Double = 0.0,
     val dosingLabel: String? = null,
-    val maxDoseApplied: Boolean = false
+    val maxDoseApplied: Boolean = false,
+    val ageBased: Boolean = false
 ) {
     companion object {
         val EMPTY = DoseResult()

@@ -58,6 +58,24 @@ class CalculatorTest {
         val result = calculate(drugById("amoxil_125"), weightKg = 10.0, ageMonths = 3)
         result.assertDose(expectedMg = 125.0, expectedMl = 5.0) // 5 ml * 25 mg/ml
         assertEquals("Age: 1-6 months", result.dosingLabel)
+        assertTrue(result.ageBased)
+    }
+
+    @Test
+    fun weightFallback_isNotAgeBased() {
+        // No age band matches (age null), so the weight path is used.
+        val result = calculate(drugById("amoxil_125"), weightKg = 10.0, ageMonths = null)
+        result.assertDose(expectedMg = 300.0, expectedMl = 12.0)
+        assertFalse(result.ageBased)
+    }
+
+    @Test
+    fun ageOutsideAllBands_fallsBackToWeight() {
+        // Age 66 months sits in the gap between the "1-5 years" (ends at 60)
+        // and "6-12 years" (starts at 72) bands; the calculator must fall back to weight.
+        val result = calculate(drugById("amoxil_125"), weightKg = 10.0, ageMonths = 66)
+        result.assertDose(expectedMg = 300.0, expectedMl = 12.0)
+        assertFalse(result.ageBased)
     }
 
     @Test

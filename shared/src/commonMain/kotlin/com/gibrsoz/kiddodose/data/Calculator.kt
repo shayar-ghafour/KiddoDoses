@@ -19,7 +19,8 @@ fun calculate(
             return DoseResult(
                 totalMg = band.doseMl * mgPerMl,
                 volumeMl = band.doseMl,
-                dosingLabel = "Age: ${band.label}"
+                dosingLabel = "Age: ${band.label}",
+                ageBased = true
             )
         }
     }
