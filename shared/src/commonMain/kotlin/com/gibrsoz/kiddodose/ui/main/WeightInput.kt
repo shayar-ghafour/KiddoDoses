@@ -97,9 +97,9 @@ fun WeightInput(
                 modifier = Modifier.padding(top = 4.dp)
             )
             Slider(
-                value = ageMonths.toFloat(),
+                value = minOf(ageMonths, 168).toFloat(),
                 onValueChange = { weightViewModel.setAge(it.toInt()) },
-                valueRange = 1f..240f
+                valueRange = 1f..168f
             )
         }
     }
