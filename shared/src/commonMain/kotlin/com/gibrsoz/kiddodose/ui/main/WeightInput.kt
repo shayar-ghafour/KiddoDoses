@@ -25,7 +25,6 @@ import kotlin.math.abs
 
 private val MIN_WEIGHT = 1.0
 private val MAX_WEIGHT = 50.0
-private val DEFAULT_QUICK_WEIGHTS = listOf(12f, 15f, 18f, 24f, 30f)
 
 @Composable
 fun WeightInput(
@@ -65,7 +64,7 @@ fun WeightInput(
         )
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            quickWeights.ifEmpty { DEFAULT_QUICK_WEIGHTS }.forEach { w ->
+            quickWeights.forEach { w ->
                 FilterChip(
                     selected = abs(weight - w.toDouble()) < 0.01,
                     onClick = { weightViewModel.setQuickWeight(w) },
