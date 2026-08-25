@@ -1,6 +1,7 @@
 package com.gibrsoz.kiddodose.ui.settings
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -29,7 +30,9 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import com.gibrsoz.kiddodose.viewmodel.SettingsViewModel
 import org.koin.compose.viewmodel.koinViewModel
@@ -109,15 +112,24 @@ fun SettingsScreen(
             SectionLabel("About")
             Text("KiddoDose v1.0.0", style = MaterialTheme.typography.bodyLarge)
             Text(
-                text = "Reverse-engineered from Pediatric Dose Calculator by Ehab Ahmed.",
+                text = "A simple, reliable pediatric medication dosing reference " +
+                    "for parents and caregivers.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
             SectionLabel("Contact")
-            Text("Telegram", style = MaterialTheme.typography.bodyMedium)
-            Text("Facebook", style = MaterialTheme.typography.bodyMedium)
-            Text("Instagram", style = MaterialTheme.typography.bodyMedium)
+            ContactLink(label = "Email", value = "me@shayar.dev", url = "mailto:me@shayar.dev")
+            ContactLink(
+                label = "LinkedIn",
+                value = "@shayar-ghafour",
+                url = "https://www.linkedin.com/in/shayar-ghafour"
+            )
+            ContactLink(
+                label = "Instagram",
+                value = "@shayar.ghafour",
+                url = "https://www.instagram.com/shayar.ghafour"
+            )
 
             SectionLabel("Open Source Licenses")
             Text(
@@ -142,6 +154,20 @@ private val ThemeOptions = listOf(
     "light" to "Light",
     "dark" to "Dark"
 )
+
+@Composable
+private fun ContactLink(label: String, value: String, url: String) {
+    val uriHandler = LocalUriHandler.current
+    Text(
+        text = "$label · $value",
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.primary,
+        textDecoration = TextDecoration.Underline,
+        modifier = Modifier
+            .padding(vertical = 2.dp)
+            .clickable { uriHandler.openUri(url) }
+    )
+}
 
 @Composable
 private fun SectionLabel(text: String) {
