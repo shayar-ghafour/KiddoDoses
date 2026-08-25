@@ -1,5 +1,6 @@
 package com.gibrsoz.kiddodose.ui.main
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -69,14 +70,14 @@ fun DrugCard(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
-                        if (result.ageBased) {
-                            AgeTag()
-                        }
                         Text(
                             text = doseSummary(result),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.primary
                         )
+                        if (result.ageBased) {
+                            AgeTag()
+                        }
                     }
                     Text(
                         text = drug.genericName,
@@ -109,10 +110,11 @@ private fun AgeTag() {
     Surface(
         shape = RoundedCornerShape(4.dp),
         color = MaterialTheme.colorScheme.secondaryContainer,
-        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+        border = BorderStroke(1.dp, color = MaterialTheme.colorScheme.tertiary)
     ) {
         Text(
-            text = "Age",
+            text = "Age Based",
             style = MaterialTheme.typography.labelSmall,
             modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp)
         )
