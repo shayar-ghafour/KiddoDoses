@@ -2,8 +2,13 @@ package com.gibrsoz.kiddodose.ui.main
 
 import kotlin.math.roundToInt
 
-/** Renders a Double with at most one decimal, whole numbers without a fraction. */
+/** Renders a Double rounded to two decimals, trimming trailing zeros. */
 internal fun formatNumber(n: Double): String {
-    val tenths = (n * 10).roundToInt()
-    return if (tenths % 10 == 0) "${tenths / 10}" else "${tenths / 10}.${tenths % 10}"
+    val hundredths = (n * 100).roundToInt()
+    val frac = hundredths % 100
+    return when {
+        frac == 0 -> "${hundredths / 100}"
+        frac % 10 == 0 -> "${hundredths / 100}.${frac / 10}"
+        else -> "${hundredths / 100}.${frac.toString().padStart(2, '0')}"
+    }
 }
