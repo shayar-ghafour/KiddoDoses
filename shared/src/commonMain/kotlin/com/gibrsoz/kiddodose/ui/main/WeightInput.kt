@@ -50,10 +50,10 @@ fun WeightInput(
                 fontWeight = FontWeight.Bold
             )
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                StepButton("-1") { weightViewModel.adjust(-1.0) }
                 StepButton("-0.5") { weightViewModel.adjust(-0.5) }
-                StepButton("-0.1") { weightViewModel.adjust(-0.1) }
-                StepButton("+0.1") { weightViewModel.adjust(0.1) }
                 StepButton("+0.5") { weightViewModel.adjust(0.5) }
+                StepButton("+1") { weightViewModel.adjust(1.0) }
             }
         }
 
