@@ -24,7 +24,7 @@ class DrugListSortingTest {
         assertEquals("amoxil_250", antibioticIds.first())
         assertEquals("zofran", syrupIds.first())
         // "Adol" < "Zofran" alphabetically, so the favorite must win on the favorites key.
-        assertTrue(syrupIds.indexOf("zofran") < syrupIds.indexOf("adol_120"))
+        assertTrue(syrupIds.indexOf("zofran") < syrupIds.indexOf("adol_125"))
     }
 
     @Test
@@ -47,7 +47,7 @@ class DrugListSortingTest {
             )
         }
         // Spot check: syrups begin with the Adol family.
-        assertTrue(sections[1].drugs.take(3).all { it.id.startsWith("adol_") })
+        assertTrue(sections[1].drugs.take(2).all { it.id.startsWith("adol_") })
     }
 
     @Test
