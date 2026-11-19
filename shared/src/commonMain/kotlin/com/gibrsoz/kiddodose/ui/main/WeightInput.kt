@@ -8,9 +8,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -41,13 +43,14 @@ fun WeightInput(
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text(
                 text = "${formatNumber(weight)} kg",
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold
             )
+            Spacer(Modifier.weight(1f))
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 StepButton("-1") { weightViewModel.adjust(-1.0) }
                 StepButton("-0.5") { weightViewModel.adjust(-0.5) }
@@ -60,7 +63,14 @@ fun WeightInput(
             value = weight.toFloat(),
             onValueChange = { weightViewModel.setWeight(it.toDouble()) },
             valueRange = MIN_WEIGHT.toFloat()..MAX_WEIGHT.toFloat(),
-            steps = 48
+            steps = 48,
+            colors = SliderDefaults.colors(
+                thumbColor = MaterialTheme.colorScheme.primary,
+                activeTrackColor = MaterialTheme.colorScheme.primary,
+                activeTickColor = MaterialTheme.colorScheme.onPrimary,
+                inactiveTrackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                inactiveTickColor = MaterialTheme.colorScheme.outlineVariant
+            )
         )
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -68,7 +78,11 @@ fun WeightInput(
                 FilterChip(
                     selected = abs(weight - w.toDouble()) < 0.01,
                     onClick = { weightViewModel.setQuickWeight(w) },
-                    label = { Text(formatNumber(w.toDouble())) }
+                    label = { Text(formatNumber(w.toDouble())) },
+                    colors = FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                        selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
                 )
             }
         }

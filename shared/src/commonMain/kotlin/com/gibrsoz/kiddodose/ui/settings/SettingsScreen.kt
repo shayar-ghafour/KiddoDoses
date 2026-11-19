@@ -81,7 +81,12 @@ fun SettingsScreen(
                     SegmentedButton(
                         selected = themeMode == value,
                         onClick = { settingsViewModel.setThemeMode(value) },
-                        shape = SegmentedButtonDefaults.itemShape(index = index, count = ThemeOptions.size)
+                        shape = SegmentedButtonDefaults.itemShape(index = index, count = ThemeOptions.size),
+                        colors = SegmentedButtonDefaults.colors(
+                            activeContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                            activeContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                            activeBorderColor = MaterialTheme.colorScheme.primaryContainer
+                        )
                     ) {
                         Text(label)
                     }
@@ -110,10 +115,10 @@ fun SettingsScreen(
             HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
 
             SectionLabel("About")
-            Text("KiddoDose v1.0.0", style = MaterialTheme.typography.bodyLarge)
+            Text("KiddoDose v1.0.2", style = MaterialTheme.typography.bodyLarge)
             Text(
-                text = "A simple, reliable pediatric medication dosing reference " +
-                    "for parents and caregivers.",
+                text = "A fast pediatric dosing reference for doctors, residents " +
+                    "and nurses working on the ward.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -131,6 +136,13 @@ fun SettingsScreen(
                 url = "https://www.instagram.com/shayar.ghafour"
             )
 
+            SectionLabel("Privacy")
+            ContactLink(
+                label = "Privacy policy",
+                value = "shayar.dev/kiddodose/privacy",
+                url = "https://shayar.dev/kiddodose/privacy"
+            )
+
             SectionLabel("Open Source Licenses")
             Text(
                 text = "Built with Kotlin, Compose Multiplatform, Material 3, Koin, " +
@@ -141,7 +153,8 @@ fun SettingsScreen(
 
             SectionLabel("Disclaimer")
             Text(
-                text = "Not for clinical use. Always verify with a qualified healthcare professional.",
+                text = "For qualified healthcare professionals. Not a substitute for " +
+                    "clinical judgement or your local protocol.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
