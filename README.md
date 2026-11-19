@@ -51,6 +51,12 @@ com.kiddodoses/
 | **MainScreen** | `/` | Weight input, search, filter chips, drug list |
 | **SettingsScreen** | `/settings` | Theme, notifications, about, contact |
 
+## Store submission
+
+Everything needed to publish to the App Store and Google Play lives in [`store/`](store/):
+listing copy within every character limit, compliance answers, legal pages, 15 screenshots and
+the icon/feature graphic. Start at [`store/README.md`](store/README.md).
+
 ## Origin
 
 Reverse-engineered from `appinventor.ai_Ehab_think.ehab15` (Pediatric Dose Calculator v1.0.5 by Ehab Ahmed).

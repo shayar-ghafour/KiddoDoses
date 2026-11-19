@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KiddoDose — Support</title>
+<meta name="description" content="Help, contact and medical disclaimer for KiddoDose.">
+<style>
+  :root{--teal:#0E8C7F;--teal-dark:#085F57;--mint:#EAF7F4;--ink:#0B2320;--muted:#5A6E69;--line:#D7E7E3}
+  *{box-sizing:border-box}
+  body{margin:0;background:#F6FBFA;color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .hero{background:linear-gradient(135deg,#12A093 0%,#056B60 100%);color:#fff;padding:56px 24px 46px}
+  .wrap{max-width:760px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+  .mark{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.16);
+        display:flex;align-items:center;justify-content:center;font-weight:700}
+  .brand span{font-weight:600;opacity:.95}
+  h1{font-size:clamp(30px,5vw,42px);line-height:1.12;margin:0 0 10px;letter-spacing:-.02em}
+  .meta{opacity:.82;font-size:14px;margin:0}
+  main{max-width:760px;margin:0 auto;padding:38px 24px 72px}
+  h2{font-size:19px;margin:34px 0 8px;letter-spacing:-.01em}
+  h3{font-size:16px;margin:22px 0 6px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;
+        box-shadow:0 1px 2px rgba(9,48,43,.04);margin:20px 0}
+  a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(14,140,127,.3)}
+  a:hover{border-bottom-color:var(--teal)}
+  .warn{background:#FFF6E8;border:1px solid #F3DCB4;border-radius:14px;padding:16px 18px}
+  .warn p{margin:0;color:#4A3716}
+  .btn{display:inline-block;background:var(--teal);color:#fff;border:0;border-radius:12px;
+       padding:12px 18px;font-weight:600;text-decoration:none;margin-top:8px}
+  .btn:hover{background:var(--teal-dark);border:0}
+  footer{border-top:1px solid var(--line);margin-top:36px;padding-top:20px;color:var(--muted);font-size:14px}
+  code{background:var(--mint);padding:2px 6px;border-radius:6px;font-size:13px}
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="brand"><div class="mark">KD</div><span>KiddoDose</span></div>
+      <h1>Support</h1>
+      <p class="meta">Pediatric dose reference for the ward · Version 1.0.2</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Contact</h2>
+      <p>Bug, wrong dose, missing drug, or a feature you want on the ward? Email is the fastest route
+        and every message is read.</p>
+      <p><a class="btn" href="mailto:me@shayar.dev?subject=KiddoDose%20support">me@shayar.dev</a></p>
+      <p style="color:#5A6E69;font-size:14px;margin-bottom:0">Please do not include patient details —
+        we do not need them and will ask you to remove them.</p>
+    </div>
+
+    <h2>Common questions</h2>
+
+    <h3>Where do the doses come from?</h3>
+    <p>The dataset was compiled by the developer from pediatric dosing references used in routine ward
+      practice: 64 drugs across antibiotics, syrups and injections, with weight-based (mg/kg) and
+      age-banded schemes, maximum doses and dilution notes.</p>
+
+    <h3>The dose does not match my protocol.</h3>
+    <p>Your protocol wins. KiddoDose is a quick-check reference, not a prescribing authority. Email the
+      drug name, the concentration and the value you expected and it will be reviewed.</p>
+
+    <h3>Why is there no patient or weight history?</h3>
+    <p>By design. Nothing is stored off-device and no patient data is accepted. The app remembers the
+      last weight you typed so you are not retyping it between patients.</p>
+
+    <h3>Does it work without internet?</h3>
+    <p>Yes — completely. The app makes no network requests at all. It works in a basement, on a plane,
+      and on a hospital Wi-Fi that drops every four minutes.</p>
+
+    <h3>How do I change the theme?</h3>
+    <p>Settings (gear icon, top right) → Theme → System / Light / Dark. Dark is designed for night
+      shifts and follows the system setting by default.</p>
+
+    <h3>How do I remove a favourite?</h3>
+    <p>Tap the star on the drug card. Favourites sort to the top of the list automatically.</p>
+
+    <h3>Is there an iPad or tablet version?</h3>
+    <p>Same app. On iPad and Android tablets it uses a two-pane layout: weight and age on the left,
+      the full drug list on the right.</p>
+
+    <h3>Do you collect any data?</h3>
+    <p>No. No account, no analytics, no ads, no network calls. See the
+      <a href="/kiddodose/privacy">privacy policy</a>.</p>
+
+    <h3>Which devices are supported?</h3>
+    <p>iPhone and iPad on iOS 18.2 or later; Android phones and tablets on Android 7.0 (API 24) or
+      later.</p>
+
+    <div class="warn" style="margin-top:32px">
+      <p><strong>Medical disclaimer.</strong> KiddoDose is a quick-reference tool for qualified
+        healthcare professionals. It is not a medical device and does not diagnose, treat, cure or
+        prevent any medical condition. It does not replace your local protocol, formulary, BNFc or
+        clinical judgement. Always verify the dose, the concentration and the maximum before
+        prescribing or administering.</p>
+    </div>
+
+    <footer>KiddoDose · © 2026 Shayar Ghafour · <a href="/kiddodose/privacy">Privacy policy</a></footer>
+  </main>
+</body>
+</html>

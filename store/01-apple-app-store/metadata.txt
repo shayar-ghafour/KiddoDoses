@@ -1,0 +1,110 @@
+KIDDODOSE — APP STORE CONNECT (copy/paste blocks)
+==================================================
+Everything below is ready to paste. Character counts are shown in [brackets].
+Apple limits: Name 30 · Subtitle 30 · Promotional text 170 · Keywords 100 · Description 4000.
+
+
+[NAME — 27/30]
+KiddoDose: Pediatric Dosing
+
+
+[SUBTITLE — 29/30]
+Dose calculator for residents
+
+
+[PROMOTIONAL TEXT — 152/170]
+Now with a two-pane layout on iPad: weight and age on the left, every dose on the right. Refreshed dark theme for night shifts, faster category filters.
+
+
+[KEYWORDS — 99/100]
+pediatric,paediatric,dose,dosage,calculator,ward,resident,mg/kg,neonatal,ml,antibiotic,syrup,intern
+
+
+[DESCRIPTION — see character count below the block]
+KiddoDose is a fast pediatric dose reference for doctors, residents and nurses on the
+ward — built to answer one question in seconds: how much do I give this child?
+
+Enter a weight once. Every drug in the list recalculates immediately in ml and mg, using
+the concentration that is actually on the shelf.
+
+WHAT'S INSIDE
+• 64 pediatric drugs across antibiotics, syrups and injections
+• Weight-based dosing in mg/kg, with max-dose caps flagged when they apply
+• Age-banded dosing where the reference doses by age rather than weight
+• Concentration-aware volumes — 125mg/5ml and 250mg/5ml are separate entries
+• Dilution notes on injectables
+• Frequency, route and practical administration notes on every card
+• Favourites pinned to the top of the list
+• Search by brand or generic name, or filter by category
+• Fully offline — no signal needed on the ward
+• Light and dark themes, with a dark theme built for night shifts
+• ml and mg side by side, plus one-tap copy for your notes
+
+HOW IT IS USED
+1. Set the child's weight — slider, quick-weight chips, or ±0.5 kg steps.
+2. Scan the list. Every card shows the volume and the milligram dose for that weight.
+3. Tap a card for concentration, max dose, dilution and administration notes.
+
+WHO IT IS FOR
+Pediatric residents, house officers, interns and ward nurses who calculate doses dozens
+of times per shift and want a second reference at the bedside — not a replacement for the
+protocol they already follow.
+
+SAFETY
+KiddoDose is a quick-reference tool for qualified healthcare professionals. It is not a
+medical device and does not diagnose, treat, cure or prevent any medical condition. It does
+not replace your local protocol, formulary, BNFc or your own clinical judgement.
+
+Always verify the dose, the concentration and the maximum before prescribing or
+administering. Where local guidance differs from this app, local guidance wins.
+
+PRIVACY
+No account. No ads. No analytics. No tracking. Every weight, favourite and setting stays in
+local storage on your device and is never transmitted anywhere.
+
+
+[WHAT'S NEW — 287/4000]
+First App Store release.
+
+• Two-pane layout on iPad — weight and age on the left, every dose on the right
+• Refreshed Material You palette, rebuilt light and dark themes
+• Category filters wrap on tablets and scroll on phones
+• New app icon
+• Copy dose result to the clipboard in one tap
+
+
+[SUPPORT URL]
+https://shayar.dev/kiddodose/support
+
+
+[MARKETING URL]
+https://shayar.dev/kiddodose
+
+
+[PRIVACY POLICY URL]
+https://shayar.dev/kiddodose/privacy
+
+
+[COPYRIGHT]
+© 2026 Shayar Ghafour
+
+
+[APP REVIEW — NOTES]
+See review-notes.md in this folder. Paste the code block in full.
+
+
+[APP REVIEW — CONTACT]
+Shayar Ghafour · me@shayar.dev · sign-in not required
+
+
+[AGE RATING]
+16+ — Medical or Treatment Information: Yes, Frequent.
+Then declare Regulated Medical Device Status = No (EU/EEA, UK, US).
+
+
+[APP PRIVACY]
+No, we do not collect data from this app → Publish. Label reads "Data Not Collected".
+
+
+[SKU]
+KIDDODOSE-IOS-001

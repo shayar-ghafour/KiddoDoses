@@ -1,0 +1,101 @@
+KIDDODOSE — GOOGLE PLAY CONSOLE (copy/paste blocks)
+===================================================
+Limits: App name 30 · Short description 80 · Full description 4000.
+
+
+[APP NAME — 27/30]
+KiddoDose: Pediatric Dosing
+
+
+[SHORT DESCRIPTION — 74/80]
+Pediatric dose calculator for ward rounds: ml, mg, weight or age. Offline.
+
+
+[FULL DESCRIPTION — see count below the block]
+KiddoDose is a fast pediatric dose reference for doctors, residents and nurses on the ward —
+built to answer one question in seconds: how much do I give this child?
+
+Enter a weight once. Every drug in the list recalculates immediately in ml and mg, using the
+concentration that is actually on the shelf.
+
+WHAT'S INSIDE
+• 64 pediatric drugs across antibiotics, syrups and injections
+• Weight-based dosing in mg/kg, with max-dose caps flagged when they apply
+• Age-banded dosing where the reference doses by age rather than weight
+• Concentration-aware volumes — 125mg/5ml and 250mg/5ml are separate entries
+• Dilution notes on injectables
+• Frequency, route and practical administration notes on every card
+• Favourites pinned to the top of the list
+• Search by brand or generic name, or filter by category
+• Fully offline — no signal needed on the ward
+• Light and dark themes, with a dark theme built for night shifts
+• ml and mg side by side, plus one-tap copy for your notes
+• Two-pane layout on tablets — weight on the left, every dose on the right
+
+HOW IT IS USED
+1. Set the child's weight — slider, quick-weight chips, or ±0.5 kg steps.
+2. Scan the list. Every card shows the volume and the milligram dose for that weight.
+3. Tap a card for concentration, max dose, dilution and administration notes.
+
+WHO IT IS FOR
+Pediatric residents, house officers, interns and ward nurses who calculate doses dozens of
+times per shift and want a second reference at the bedside — not a replacement for the protocol
+they already follow.
+
+SAFETY
+KiddoDose is a quick-reference tool for qualified healthcare professionals. It is not a medical
+device and does not diagnose, treat, cure, or prevent any medical condition. It does not replace
+your local protocol, formulary, BNFc or your own clinical judgement.
+
+Always verify the dose, the concentration and the maximum before prescribing or administering.
+Where local guidance differs from this app, local guidance wins.
+
+PRIVACY
+No account. No ads. No analytics. No tracking. Every weight, favourite and setting stays in
+local storage on your device and is never transmitted anywhere.
+
+
+[RELEASE NOTES — 1.0.2 (versionCode 2)]
+First public release.
+
+• Two-pane layout on tablets
+• Refreshed light and dark themes
+• Faster category filters
+• New app icon
+• Copy dose result to the clipboard
+
+
+[CATEGORY]
+Medical
+
+
+[TAGS]
+Dose calculator · Reference · Clinical
+
+
+[CONTACT DETAILS]
+Email:    me@shayar.dev
+Website:  https://shayar.dev/kiddodose
+Privacy:  https://shayar.dev/kiddodose/privacy
+
+
+[APP CONTENT — QUICK ANSWERS]
+Privacy policy ......... https://shayar.dev/kiddodose/privacy
+App access ............. All functionality available without special access
+Ads .................... No, my app does not contain ads
+Content rating ......... Everyone / PEGI 3 (see content-rating-and-health-declaration.md)
+Target audience ........ 18+ (adults only)
+News app ............... No
+COVID-19 apps .......... No
+Government app ......... No
+Financial features ..... None
+Data safety ............ No data collected, no data shared (see data-safety.md)
+Health apps ............ Yes — Clinical Decision Support + Medical Reference and Education;
+                         not a regulated medical device
+
+
+[GRAPHICS]
+App icon ............ 05-graphics/play-icon-512.png            (512×512, PNG, alpha)
+Feature graphic ..... 05-graphics/play-feature-graphic-1024x500.png
+Phone screenshots ... 04-screenshots/google/phone/             (5 images, 1080×1920)
+Tablet screenshots .. 04-screenshots/google/tablet-10/         (4 images, 1440×2560)
