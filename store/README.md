@@ -26,11 +26,19 @@ within every character limit, the compliance answers both stores now demand, leg
 
 ## The position, in one line
 
-**A fast, offline pediatric dose reference for doctors, residents and nurses on the ward** — not
-a parenting app, not a prescription writer, and not a medical device.
+**A fast, offline pediatric dose reference for doctors, residents and nurses on the ward** — a
+reference, not a calculator, not a prescription writer, and not a medical device.
 
-Every piece of copy in this kit holds that line: clinical vocabulary, no baby-talk, no "for
-mummies", no claims of replacing a protocol.
+Every piece of copy in this kit holds that line, and so does the app:
+
+- the listing leads with **"reference"** — subtitle `Dose reference for residents`, first line
+  "KiddoDose is a pediatric dose reference…", a section titled **"A reference, not a calculator"**
+- the **first screen** of the app carries a permanent strip: *"Reference only — verify every dose
+  against your local protocol."*
+- the review notes state plainly that the app **does not compute a prescription** — it displays
+  reference values for the weight entered, which the clinician verifies
+- the word "calculator" survives only in the App Store keyword field, which is not public, so
+  the listing is still findable under that term without claiming to be one
 
 ---
 
@@ -77,6 +85,7 @@ made in the project. Review them before you publish — they are all small, and 
 | Settings segmented buttons use the brand colour; version string 1.0.2 | `ui/settings/SettingsScreen.kt` | The "System" segment was amber and the About line still said 1.0.0. |
 | Clinician wording in-app | `MainScreen.kt`, `SettingsScreen.kt` | "For parents and caregivers" → "for doctors, residents and nurses"; the disclaimer card now says "Reference, not a protocol". |
 | **Privacy policy link in Settings** | `ui/settings/SettingsScreen.kt` | Play's health-app policy requires the privacy policy to be reachable *inside* the app. |
+| **First-screen disclaimer strip** | `ui/main/MainScreen.kt` | The "reference, not a protocol" notice only existed in the tablet rail. Both stores expect it readable on the first screen, so phones now get a permanent strip above the list. This is why every phone screenshot was re-captured. |
 | New app icon | `mipmap-*/`, `mipmap-anydpi-v26/`, iOS `AppIcon.appiconset` | The Android launcher icon was still the stock Android robot, which cannot be uploaded to Play. New teal/amber bottle mark generated for both platforms. |
 
 Verified after the changes: `./gradlew :androidApp:assembleDebug` and
@@ -96,16 +105,33 @@ developer account renewal.
 > its international counterparts."
 
 KiddoDose is published by an individual. On a strict reading, that is grounds for rejection
-regardless of how careful the disclaimers are. Options, strongest first:
+regardless of how careful the disclaimers are.
 
-1. **Publish under an approved entity** — a hospital, university department, pharmacy or clinic.
-   Even a departmental letter of support referenced in the review notes has moved submissions
-   through in practice.
-2. **Lean hard on "reference, not calculator"** — the listing and the app already do this. Keep
-   the disclaimer on the first screen and say plainly in the review notes that the app displays
-   reference values a clinician verifies; it does not compute a prescription.
+**This kit now takes the reference framing as far as it can go without an entity:**
+
+| Where a reviewer looks | What it says |
+|---|---|
+| Name | `KiddoDose: Pediatric Dosing` — no "calculator" |
+| Subtitle | `Dose reference for residents` |
+| Description | Opens with "a pediatric dose reference… not a prescription" + a section headed **"A reference, not a calculator"** |
+| First screen | Permanent strip: "Reference only — verify every dose against your local protocol." |
+| Review notes | "KiddoDose does not compute a prescription… it displays the reference values it ships for that weight." |
+| Screenshot 1 | "Reference doses, at the bedside." — with the strip legible in the capture |
+
+That is a consistent, checkable position rather than a disclaimer bolted onto a calculator claim,
+and it is the strongest version of the argument available to an individual developer. What it
+cannot do is make you an approved entity, so:
+
+1. **Publish under an approved entity if you can** — a hospital, university department, pharmacy
+   or clinic. Even a departmental letter of support referenced in the review notes has moved
+   submissions through in practice. This is the only definitive fix.
+2. **Reply in the Resolution Center, not with a resubmission.** If 1.4.2 is cited, answer with
+   the reference framing above plus any entity affiliation.
 3. **Ship on Play first** while you sort out an entity for Apple. Play has no equivalent clause,
    only the health declaration (already answered in this kit).
+
+And do not re-add "calculator" to the name, subtitle or description in a later update —
+repositioning after approval is what invites a second look.
 
 ### 2. Data provenance
 
@@ -130,21 +156,27 @@ is not.
 | Field | Limit | Used |
 |---|---|---|
 | App Store name | 30 | 27 |
-| App Store subtitle | 30 | 29 |
-| App Store promotional text | 170 | 152 |
-| App Store keywords | 100 bytes | 99 |
-| App Store description | 4,000 | 2,049 |
-| App Store What's New | 4,000 | 287 |
+| App Store subtitle | 30 | 28 |
+| App Store promotional text | 170 | 138 |
+| App Store keywords | 100 bytes | 96 |
+| App Store description | 4,000 | 2,457 |
+| App Store What's New | 4,000 | 412 |
 | Play app name | 30 | 27 |
-| Play short description | 80 | 74 |
-| Play full description | 4,000 | 2,125 |
-| Play release notes | 500 | 162 |
+| Play short description | 80 | 67 |
+| Play full description | 4,000 | 2,544 |
+| Play release notes | 500 | 309 |
 
 Keywords contain no spaces after commas — every space is wasted budget.
 
 ---
 
 ## Pre-flight checklist
+
+**Positioning**
+- [ ] Name, subtitle and description lead with "reference"; no claim of calculating or prescribing
+- [ ] The first screen of the app shows the "Reference only — verify…" strip
+- [ ] Review notes contain the "does not compute a prescription" paragraph
+- [ ] Screenshot 1 shows the strip (it is in the capture, not added afterwards)
 
 **Legal and links**
 - [ ] `https://shayar.dev/kiddodose/privacy` is live and matches `03-legal/privacy-policy.html`

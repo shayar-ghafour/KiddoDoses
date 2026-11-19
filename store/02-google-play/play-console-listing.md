@@ -1,8 +1,13 @@
 # Google Play Console — listing, filled in
 
 Package: `com.gibrsoz.kiddodose` · Version **1.0.2** (versionCode **2**)
-Category: **Medical** · Tags: *Dose calculator, Reference, Clinical*
+Category: **Medical** · Tags: *Dose reference, Clinical, Reference*
 Price: **Free**, no in-app products, no ads
+
+**Positioning: a dose *reference*, not a dose calculator.** The short description, the first line
+of the full description and the first screenshot all lead with "reference". This matters twice
+over on Play: it matches the health-app declaration (reference/education, not regulated device)
+and it keeps the listing consistent with what the app says on its first screen.
 
 ---
 
@@ -11,32 +16,39 @@ Price: **Free**, no in-app products, no ads
 | Field | Limit | Copy | Count |
 |---|---|---|---|
 | **App name** | 30 | `KiddoDose: Pediatric Dosing` | 27 |
-| **Short description** | 80 | `Pediatric dose calculator for ward rounds: ml, mg, weight or age. Offline.` | 74 |
-| **Full description** | 4,000 | see below | 2,125 |
+| **Short description** | 80 | `Pediatric dose reference for ward rounds: ml, mg, by weight or age.` | 67 |
+| **Full description** | 4,000 | see below | 2,544 |
 
 ### Short description
 
 ```
-Pediatric dose calculator for ward rounds: ml, mg, weight or age. Offline.
+Pediatric dose reference for ward rounds: ml, mg, by weight or age.
 ```
 
 No emoji, no "best app", no keyword stuffing — Play suspends listings for that, and the short
-description is the field it is checked in most often.
+description is the field it is checked in most often. The word "reference" is first because that
+is the position the whole listing holds.
 
 ### Full description
 
 ```
-KiddoDose is a fast pediatric dose reference for doctors, residents and nurses on the ward —
-built to answer one question in seconds: how much do I give this child?
+KiddoDose is a pediatric dose reference for doctors, residents and nurses on the ward — a
+second reference at the bedside, not a prescription.
 
-Enter a weight once. Every drug in the list recalculates immediately in ml and mg, using the
-concentration that is actually on the shelf.
+Set the child's weight and every drug entry is displayed in ml and mg for that weight, using the
+concentration that is actually on the shelf. Read the value, then check it against your own
+protocol. That is the whole job.
+
+A REFERENCE, NOT A CALCULATOR
+KiddoDose does not choose a drug, does not decide a dose for you, and does not write a
+prescription. It shows the reference value recorded for the weight you entered, and flags the
+maximum where one applies. The clinical decision — and the verification — stay with you.
 
 WHAT'S INSIDE
 • 64 pediatric drugs across antibiotics, syrups and injections
-• Weight-based dosing in mg/kg, with max-dose caps flagged when they apply
-• Age-banded dosing where the reference doses by age rather than weight
-• Concentration-aware volumes — 125mg/5ml and 250mg/5ml are separate entries
+• Values shown for the entered weight, with maximum doses flagged where they apply
+• Age-banded entries where the reference doses by age rather than weight
+• Concentration-aware — 125mg/5ml and 250mg/5ml are separate entries
 • Dilution notes on injectables
 • Frequency, route and practical administration notes on every card
 • Favourites pinned to the top of the list
@@ -44,29 +56,30 @@ WHAT'S INSIDE
 • Fully offline — no signal needed on the ward
 • Light and dark themes, with a dark theme built for night shifts
 • ml and mg side by side, plus one-tap copy for your notes
-• Two-pane layout on tablets — weight on the left, every dose on the right
+• Two-pane layout on tablets — weight on the left, every reference value on the right
 
 HOW IT IS USED
 1. Set the child's weight — slider, quick-weight chips, or ±0.5 kg steps.
-2. Scan the list. Every card shows the volume and the milligram dose for that weight.
+2. Scan the list. Every entry shows the volume and the milligram value for that weight.
 3. Tap a card for concentration, max dose, dilution and administration notes.
+4. Verify against your local protocol before prescribing.
 
 WHO IT IS FOR
-Pediatric residents, house officers, interns and ward nurses who calculate doses dozens of
-times per shift and want a second reference at the bedside — not a replacement for the protocol
-they already follow.
+Pediatric residents, house officers, interns and ward nurses who check doses dozens of times per
+shift and want a second reference at the bedside.
 
 SAFETY
-KiddoDose is a quick-reference tool for qualified healthcare professionals. It is not a medical
-device and does not diagnose, treat, cure, or prevent any medical condition. It does not replace
-your local protocol, formulary, BNFc or your own clinical judgement.
+A reference is only useful if it is checked. KiddoDose is a quick-reference tool for qualified
+healthcare professionals. It is not a medical device and does not diagnose, treat, cure, or
+prevent any medical condition. It does not replace your local protocol, formulary, BNFc or your
+own clinical judgement.
 
 Always verify the dose, the concentration and the maximum before prescribing or administering.
 Where local guidance differs from this app, local guidance wins.
 
 PRIVACY
-No account. No ads. No analytics. No tracking. Every weight, favourite and setting stays in
-local storage on your device and is never transmitted anywhere.
+No account. No ads. No analytics. No tracking. Every weight, favourite and setting stays in local
+storage on your device and is never transmitted anywhere.
 ```
 
 > The sentence **"It is not a medical device and does not diagnose, treat, cure, or prevent any
@@ -90,6 +103,10 @@ local storage on your device and is never transmitted anywhere.
 Feature graphic note: the centre third is what survives cropping in the Play UI. The icon and
 wordmark sit left of centre on purpose; if you replace it, keep the product name inside the
 middle third.
+
+The first screenshot is the one that carries the position: it reads **"Reference doses, at the
+bedside."** and the app's own disclaimer strip is legible inside the device frame. Both continue
+the same claim the listing makes.
 
 ---
 

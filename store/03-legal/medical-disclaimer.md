@@ -41,7 +41,8 @@ Apple guideline 1.4.1, and Google Play's health-app requirement for non-regulate
 - **Never** say "safe", "recommended for your child", "the correct dose", or "replaces".
 - **Always** pair a dose figure with the instruction to verify.
 - Keep the disclaimer **on the first screen** of the app, not buried three taps deep. Both stores
-  look for it there.
+  look for it there. On phones that is the always-visible strip under the category filters; on
+  tablets and iPad it is the card in the left rail. Neither is dismissible, on purpose.
 - If you ever add patient-specific features (weight history per patient, EHR import), the wording
   changes from "reference" to a regulated claim. Get advice before shipping that.
 
@@ -49,7 +50,8 @@ Apple guideline 1.4.1, and Google Play's health-app requirement for non-regulate
 
 | Place | Form | File |
 |---|---|---|
-| Main screen, wide layout card | Standard (shortened) | `shared/src/commonMain/kotlin/com/gibrsoz/kiddodose/ui/main/MainScreen.kt` |
+| Main screen, phone (always visible) | Short | `shared/src/commonMain/kotlin/com/gibrsoz/kiddodose/ui/main/MainScreen.kt` — `DisclaimerStrip` |
+| Main screen, wide layout card | Standard (shortened) | same file — `DisclaimerCard` |
 | Settings → Disclaimer | Standard | `shared/src/commonMain/kotlin/com/gibrsoz/kiddodose/ui/settings/SettingsScreen.kt` |
 | App Store description | Standard + privacy | `01-apple-app-store/metadata.txt` |
 | Play full description | Standard + privacy | `02-google-play/metadata.txt` |

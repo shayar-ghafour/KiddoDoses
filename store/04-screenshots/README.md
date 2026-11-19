@@ -3,6 +3,11 @@
 All images are built from real device captures of this build (iPhone simulator, iPad simulator,
 Android emulator — phone and tablet). Nothing is a mockup of a screen the app does not have.
 
+**The first screen does the positioning work.** Every phone capture shows the app's own strip —
+*"Reference only — verify every dose against your local protocol."* — under the category filters.
+That is not decoration: it is the claim the listing makes, visible in the product shot. If you
+replace these images, do not crop that line out.
+
 ## What is in here
 
 | Folder | Platform / slot | Size (px) | Count | Used for |
@@ -29,7 +34,7 @@ is last.
 
 | # | Apple (iPhone) | Play (phone) | Caption on the image |
 |---|---|---|---|
-| 1 | `01_home.png` | `01_home.png` | Doses at the bedside. |
+| 1 | `01_home.png` | `01_home.png` | Reference doses, at the bedside. |
 | 2 | `02_age.png` | `02_details.png` | Concentration, max dose, dilution. |
 | 3 | `03_dark.png` | `03_age.png` | Weight-based or age-banded. |
 | 4 | — | `04_search.png` | Any drug, two letters away. |

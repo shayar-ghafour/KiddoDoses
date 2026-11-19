@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContent
 import androidx.compose.foundation.layout.statusBars
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -125,6 +127,7 @@ fun MainScreen(
                         selected = categoryFilter,
                         onSelect = drugListViewModel::setCategoryFilter
                     )
+                    DisclaimerStrip()
                     DrugList(
                         sections = sections,
                         weightKg = weight,
@@ -135,6 +138,41 @@ fun MainScreen(
                     )
                 }
             }
+        }
+    }
+}
+
+/**
+ * Compact, always-visible disclaimer for the phone layout.
+ *
+ * Store review (Apple 1.4.1/1.4.2, Google Play health-app policy) expects the "this is a
+ * reference, not a prescribing tool" statement to be readable on the first screen, not buried
+ * in Settings. The wide layout uses [DisclaimerCard] instead, which says the same thing.
+ */
+@Composable
+private fun DisclaimerStrip() {
+    Surface(
+        shape = RoundedCornerShape(10.dp),
+        color = MaterialTheme.colorScheme.primaryContainer,
+        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 2.dp)
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.Info,
+                contentDescription = null,
+                modifier = Modifier.size(14.dp)
+            )
+            Spacer(Modifier.width(6.dp))
+            Text(
+                text = "Reference only — verify every dose against your local protocol.",
+                style = MaterialTheme.typography.labelSmall
+            )
         }
     }
 }
