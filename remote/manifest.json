@@ -1,8 +1,8 @@
 {
-  "datasetVersion": "2026.12.13",
-  "sha256": "ece4dd2f5be95052db7acb443d0a3bef3528660d64f4e4b9cc91e5ef2093c709",
+  "datasetVersion": "2026.12.15",
+  "sha256": "604342fb7e388aab1e471b81032cc994bfaa24ad533e8c7931908e6f9cb7dfaf",
   "url": "https://raw.githubusercontent.com/shayar-ghafour/KiddoDoses/master/remote/drugs.json",
-  "size": 60131,
+  "size": 66564,
   "minAppSchema": 1,
-  "changelog": "Remove age-based dosing; 52 weight-based drugs"
+  "changelog": "Medscape verification: fix cefotaxime 200-400 to 50-200, calcium 50-100 to 100-200, salbutamol 0.4-0.8 to 0.3-0.6, ampicillin single to 100-200 range, allermine 1.0 to 0.8 with max 5, add q6h/q8h intervals, split indications, fill notes"
 }

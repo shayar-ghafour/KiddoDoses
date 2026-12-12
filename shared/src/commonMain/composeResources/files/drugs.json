@@ -47,12 +47,12 @@
         }
       ],
       "source": {
-        "title": "WHO Model Formulary for Children 2010",
-        "url": "https://iris.who.int/handle/10665/44309",
+        "title": "Medscape Drug Reference (Acyclovir)",
+        "url": "https://reference.medscape.com/drug/zovirax-acyclovir-342471",
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "Antiviral — HSV, VZV. Ensure adequate hydration. Monitor renal function.",
+      "notes": "Antiviral — HSV, VZV. Standard 10–15 mg/kg q8h (=30–45 mg/kg/day); encephalitis/zoster 20 mg/kg q8h (=60 mg/kg/day) ages 3mo–12y. Infuse over 1 hr at constant rate with hydration. Adjust in renal impairment.",
       "dilution": "250mg + 5cc sterile water. Further dilute and infuse over 1 hour."
     },
     {
@@ -99,7 +99,7 @@
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "Child concentration. Max 4 doses/day.",
+      "notes": "Antipyretic/analgesic. 10–15 mg/kg/dose q4–6h. Max 4–5 doses in 24h. Oral daily cap 60 mg/kg/day in this app (conservative; Medscape allows 75). Max 1000 mg/dose. Check all sources for hidden paracetamol.",
       "dilution": null
     },
     {
@@ -146,7 +146,7 @@
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "Stronger concentration — for older children.",
+      "notes": "Antipyretic/analgesic. 10–15 mg/kg/dose q4–6h. Max 4–5 doses in 24h. Oral daily cap 60 mg/kg/day in this app (conservative; Medscape allows 75). Max 1000 mg/dose. Check all sources for hidden paracetamol.",
       "dilution": null
     },
     {
@@ -156,7 +156,7 @@
       "category": "INJECTION",
       "form": "AMPOULE",
       "route": "IV / IM / Subcutaneous",
-      "frequency": "Once daily",
+      "frequency": "As needed — emergency only",
       "concentration": {
         "amount": 1.0,
         "amountUnit": "mg",
@@ -172,24 +172,31 @@
           24
         ],
         "defaultInterval": 24,
-        "maxPerDose": 0.5
+        "maxPerDose": 1.0
       },
       "indications": [
         {
-          "label": "Standard",
+          "label": "Anaphylaxis IM (0.01 mg/kg, max 0.3 mg <30kg / 0.5 mg ≥30kg, repeat q5–10 min)",
           "mgPerKg": {
             "min": 0.01
           },
           "default": true
+        },
+        {
+          "label": "Cardiac arrest IV/IO (0.01 mg/kg, max 1 mg, repeat q3–5 min)",
+          "mgPerKg": {
+            "min": 0.01
+          },
+          "default": false
         }
       ],
       "source": {
-        "title": "WHO Model Formulary for Children 2010",
-        "url": "https://iris.who.int/handle/10665/44309",
+        "title": "Medscape Drug Reference (Epinephrine)",
+        "url": "https://reference.medscape.com/drug/adrenalin-epinephrine-342430",
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "1:1000 (IM) or 1:10,000 (IV). Emergency use only. Monitor HR/BP closely.",
+      "notes": "Emergency only. Anaphylaxis: IM mid-outer thigh 0.01 mg/kg (max 0.3 mg <30kg, 0.5 mg ≥30kg), repeat q5–10 min. Arrest: IV/IO 0.01 mg/kg (max 1 mg) q3–5 min. IV bolus only with monitoring (arrhythmia risk). Prefer IM over SC.",
       "dilution": "For IV: dilute 1mg in 10cc N.S = 0.1mg/ml"
     },
     {
@@ -209,32 +216,32 @@
       "dosing": {
         "basis": "PER_DAY",
         "mgPerKg": {
-          "min": 1.0
+          "min": 0.8
         },
         "allowedIntervals": [
           6,
           8
         ],
         "defaultInterval": 6,
-        "maxPerDose": 10.0
+        "maxPerDose": 5.0
       },
       "indications": [
         {
           "label": "Standard",
           "mgPerKg": {
-            "min": 1.0
+            "min": 0.8
           },
           "default": true
         }
       ],
       "source": {
-        "title": "WHO Model Formulary for Children 2010",
-        "url": "https://iris.who.int/handle/10665/44309",
+        "title": "UK SmPC Chlorphenamine 10 mg/ml + Medscape",
+        "url": "https://reference.medscape.com/drug/chlortrimeton-chlorpheniramine-343386",
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "Antihistamine — allergic reactions, anaphylaxis adjunct. May cause drowsiness.",
-      "dilution": "May give IM undiluted. IV: dilute in N.S, give slow push."
+      "notes": "Antihistamine — allergic reactions, anaphylaxis adjunct. UK SmPC: 0.2 mg/kg per dose (0.25 mg/kg <1y), repeat up to 4x/day. Give IV slowly over 1 min. May cause drowsiness.",
+      "dilution": "May give IM undiluted. IV: dilute in N.S, give slow push over 1 min (hypotension risk)."
     },
     {
       "id": "amikacin_100",
@@ -257,9 +264,10 @@
           "max": 20.0
         },
         "allowedIntervals": [
+          8,
           24
         ],
-        "defaultInterval": 24,
+        "defaultInterval": 8,
         "maxPerDose": 1500.0
       },
       "indications": [
@@ -273,12 +281,12 @@
         }
       ],
       "source": {
-        "title": "WHO Model Formulary for Children 2010",
-        "url": "https://iris.who.int/handle/10665/44309",
+        "title": "Medscape Drug Reference (Amikacin)",
+        "url": "https://reference.medscape.com/drug/amikin-amikacin-342473",
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "Aminoglycoside. Monitor renal function. Adjust interval in renal impairment.",
+      "notes": "Aminoglycoside. Pediatric 15–22.5 mg/kg/day divided q8h (5–7.5 mg/kg q8h); extended q24h only with drug-level monitoring. Monitor renal function and hearing.",
       "dilution": "May dilute in N.S and infuse over 30 min"
     },
     {
@@ -302,9 +310,10 @@
           "max": 20.0
         },
         "allowedIntervals": [
+          8,
           24
         ],
-        "defaultInterval": 24,
+        "defaultInterval": 8,
         "maxPerDose": 1500.0
       },
       "indications": [
@@ -323,7 +332,7 @@
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": null,
+      "notes": "Aminoglycoside. Pediatric 15–22.5 mg/kg/day divided q8h (5–7.5 mg/kg q8h); extended q24h only with drug-level monitoring. Monitor renal function and hearing.",
       "dilution": "500mg/2cc + 3cc N.S → slow IV over 30 min"
     },
     {
@@ -420,7 +429,7 @@
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": null,
+      "notes": "Broad-spectrum penicillin IV/IM. Give slowly IV over 3–5 min or as infusion. Complete the full course.",
       "dilution": "vial 1g + 10cc N.S"
     },
     {
@@ -477,12 +486,12 @@
         }
       ],
       "source": {
-        "title": "FDA prescribing information via DailyMed",
-        "url": "https://dailymed.nlm.nih.gov/dailymed/",
+        "title": "Medscape Drug Reference (Amoxicillin) + FDA labeling",
+        "url": "https://reference.medscape.com/drug/amoxil-amoxicillin-342473",
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "Give with food to reduce GI upset. Complete the full course.",
+      "notes": "Give with food to reduce GI upset. Complete the full course. High-dose 80–90 mg/kg/day divided q12h for otitis media/high resistance per guideline — specialist decision.",
       "dilution": null
     },
     {
@@ -544,7 +553,7 @@
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "Stronger concentration — use for older children.",
+      "notes": "Stronger concentration — use for older children. High-dose 80–90 mg/kg/day divided q12h for otitis media/high resistance per guideline — specialist decision.",
       "dilution": null
     },
     {
@@ -589,7 +598,7 @@
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": null,
+      "notes": "Broad-spectrum penicillin IV/IM. 500mg + 5cc sterile water, give slowly IV over 3–5 min.",
       "dilution": "500mg + 5cc sterile water. Give slowly IV over 3-5 min."
     },
     {
@@ -609,7 +618,8 @@
       "dosing": {
         "basis": "PER_DAY",
         "mgPerKg": {
-          "min": 200.0
+          "min": 100.0,
+          "max": 200.0
         },
         "allowedIntervals": [
           6
@@ -621,18 +631,26 @@
         {
           "label": "Standard",
           "mgPerKg": {
-            "min": 200.0
+            "min": 100.0,
+            "max": 200.0
           },
           "default": true
+        },
+        {
+          "label": "Meningitis/severe (200–400 mg/kg/day — specialist only)",
+          "mgPerKg": {
+            "min": 200.0
+          },
+          "default": false
         }
       ],
       "source": {
-        "title": "WHO Model Formulary for Children 2010",
-        "url": "https://iris.who.int/handle/10665/44309",
+        "title": "Medscape Drug Reference (Ampicillin) + AAP guidance",
+        "url": "https://reference.medscape.com/drug/ampi-omnipen-ampicillin-342475",
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": null,
+      "notes": "Broad-spectrum penicillin IV/IM. Standard 100–200 mg/kg/day divided q6h; severe/meningitis higher per specialist. Give slowly IV over 3–5 min.",
       "dilution": "500mg + 5cc N.S. Give slowly IV over 3-5 min."
     },
     {
@@ -722,7 +740,7 @@
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": null,
+      "notes": "Broad spectrum — covers gram-positive and some gram-negative. Give on empty stomach if tolerated.",
       "dilution": null
     },
     {
@@ -760,12 +778,12 @@
         }
       ],
       "source": {
-        "title": "WHO Model Formulary for Children 2010",
-        "url": "https://iris.who.int/handle/10665/44309",
+        "title": "Medscape Drug Reference (Atropine) + PALS",
+        "url": "https://reference.medscape.com/drug/atropine-342062",
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "Emergency: bradycardia, organophosphate poisoning. Dries secretions.",
+      "notes": "Emergency: symptomatic bradycardia. 0.02 mg/kg IV/IO (min single 0.1 mg, max single 0.5 mg child / 1 mg adolescent; total max 1 mg child / 2 mg adolescent). Doses <0.1 mg may worsen bradycardia. Monitor HR/BP.",
       "dilution": "May give undiluted IV push slowly"
     },
     {
@@ -803,12 +821,12 @@
         }
       ],
       "source": {
-        "title": "WHO Model Formulary for Children 2010",
-        "url": "https://iris.who.int/handle/10665/44309",
+        "title": "Medscape Drug Reference (Azithromycin)",
+        "url": "https://reference.medscape.com/drug/zithromax-azithromycin-342523",
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "Give on empty stomach. Typically 3-5 day course.",
+      "notes": "Macrolide. Standard 10 mg/kg Day 1 (max 500 mg) then 5 mg/kg Days 2–5 (max 250 mg); alternatively 10 mg/kg/day x3d or single 30 mg/kg for otitis media. Pharyngitis 12 mg/kg/day x5d. Verify regimen — calculator shows single-day figure only.",
       "dilution": null
     },
     {
@@ -851,7 +869,7 @@
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": null,
+      "notes": "Macrolide. Standard 10 mg/kg Day 1 (max 500 mg) then 5 mg/kg Days 2–5 (max 250 mg); alternatively 10 mg/kg/day x3d or single 30 mg/kg for otitis media. Pharyngitis 12 mg/kg/day x5d. Verify regimen — calculator shows single-day figure only.",
       "dilution": null
     },
     {
@@ -914,8 +932,8 @@
       "dosing": {
         "basis": "PER_DAY",
         "mgPerKg": {
-          "min": 0.4,
-          "max": 0.8
+          "min": 0.3,
+          "max": 0.6
         },
         "allowedIntervals": [
           6,
@@ -926,21 +944,21 @@
       },
       "indications": [
         {
-          "label": "Standard",
+          "label": "Standard (0.3–0.6 mg/kg/day)",
           "mgPerKg": {
-            "min": 0.4,
-            "max": 0.8
+            "min": 0.3,
+            "max": 0.6
           },
           "default": true
         }
       ],
       "source": {
-        "title": "WHO Pocket Book of Hospital Care for Children 2013",
-        "url": "https://iris.who.int/handle/10665/44774",
+        "title": "Medscape Drug Reference (Albuterol/salbutamol)",
+        "url": "https://reference.medscape.com/drug/proventil-albuterol-343357",
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "Bronchodilator. May cause tachycardia, jitteriness.",
+      "notes": "Bronchodilator syrup (2 mg/5 mL): 0.1–0.2 mg/kg/dose q8h (=0.3–0.6 mg/kg/day), max 2–4 mg/dose. May cause tremor, tachycardia, hypokalemia. Inhaler/spacer preferred for acute asthma.",
       "dilution": null
     },
     {
@@ -960,8 +978,8 @@
       "dosing": {
         "basis": "PER_DOSE",
         "mgPerKg": {
-          "min": 50.0,
-          "max": 100.0
+          "min": 100.0,
+          "max": 200.0
         },
         "allowedIntervals": [
           24
@@ -971,21 +989,21 @@
       },
       "indications": [
         {
-          "label": "Standard",
+          "label": "Standard (100–200 mg/kg/dose)",
           "mgPerKg": {
-            "min": 50.0,
-            "max": 100.0
+            "min": 100.0,
+            "max": 200.0
           },
           "default": true
         }
       ],
       "source": {
-        "title": "WHO Model Formulary for Children 2010",
-        "url": "https://iris.who.int/handle/10665/44309",
+        "title": "Medscape Drug Reference (Calcium gluconate)",
+        "url": "https://reference.medscape.com/drug/calcium-gluconate-342690",
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "Hypocalcemia, hyperkalemia, hypermagnesemia. Extravasation causes necrosis!",
+      "notes": "Hypocalcemia/tetany, hyperkalemia. 100–200 mg/kg/dose IV slowly over 10 min with ECG (max 1–2 g/dose, ≤100 mg/min). May repeat after 6h or as infusion. Extravasation causes necrosis. Do not mix with bicarbonate.",
       "dilution": "Dilute in D5W or N.S. Infuse slowly over 10-20 min."
     },
     {
@@ -1105,22 +1123,22 @@
       },
       "indications": [
         {
-          "label": "Standard",
+          "label": "Standard (non-meningitis 50–75 mg/kg/day)",
           "mgPerKg": {
             "min": 50.0,
-            "max": 100.0
+            "max": 75.0
           },
           "default": true
         },
         {
-          "label": "Skin and soft tissue",
+          "label": "Skin and soft tissue (50 mg/kg/day)",
           "mgPerKg": {
             "min": 50.0
           },
           "default": false
         },
         {
-          "label": "Meningitis",
+          "label": "Meningitis (100 mg/kg/day, max 4 g/day)",
           "mgPerKg": {
             "min": 100.0
           },
@@ -1128,12 +1146,12 @@
         }
       ],
       "source": {
-        "title": "WHO Model Formulary for Children 2010",
-        "url": "https://iris.who.int/handle/10665/44309",
+        "title": "Medscape Drug Reference (Ceftriaxone)",
+        "url": "https://reference.medscape.com/drug/rocephin-ceftriaxone-342510",
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "Third-generation cephalosporin. Do not give with calcium-containing IV fluids in neonates.",
+      "notes": "Third-generation cephalosporin. Serious non-meningitis 50–75 mg/kg/day q12h or daily; meningitis 100 mg/kg/day (max 4 g/day). Do not give with calcium IV fluids in neonates. Contra with Ca-containing solutions (precipitate).",
       "dilution": "1g + 10cc N.S. IV over 2-4 min or infusion over 15-30 min."
     },
     {
@@ -1153,8 +1171,8 @@
       "dosing": {
         "basis": "PER_DAY",
         "mgPerKg": {
-          "min": 200.0,
-          "max": 400.0
+          "min": 50.0,
+          "max": 200.0
         },
         "allowedIntervals": [
           6,
@@ -1167,19 +1185,26 @@
         {
           "label": "Standard",
           "mgPerKg": {
-            "min": 200.0,
-            "max": 400.0
+            "min": 50.0,
+            "max": 200.0
           },
           "default": true
+        },
+        {
+          "label": "Meningitis (200 mg/kg/day)",
+          "mgPerKg": {
+            "min": 200.0
+          },
+          "default": false
         }
       ],
       "source": {
-        "title": "WHO Model Formulary for Children 2010",
-        "url": "https://iris.who.int/handle/10665/44309",
+        "title": "Medscape Drug Reference (Claforan/cefotaxime) + FDA labeling",
+        "url": "https://reference.medscape.com/drug/claforan-cefotaxime-342506",
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "Third-generation cephalosporin. Broad spectrum.",
+      "notes": "Third-generation cephalosporin. 50–200 mg/kg/day divided q6–8h; meningitis 200 mg/kg/day divided q6h. Max 12 g/day.",
       "dilution": "1g + 10cc sterile water. IV over 3-5 min or infusion."
     },
     {
@@ -1233,12 +1258,12 @@
         }
       ],
       "source": {
-        "title": "FDA prescribing information via DailyMed",
-        "url": "https://dailymed.nlm.nih.gov/dailymed/",
+        "title": "Medscape Drug Reference (Augmentin/co-amoxiclav)",
+        "url": "https://reference.medscape.com/drug/augmentin-amoxicillin-clavulanate-342474",
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "Stronger than amoxicillin alone. Give with food.",
+      "notes": "Stronger than amoxicillin alone. Give with food. High-dose 80–90 mg/kg/day (amox component) for recurrent otitis/sinusitis per guideline.",
       "dilution": null
     },
     {
@@ -1297,7 +1322,7 @@
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "Forte strength — higher clavulanate dose.",
+      "notes": "Forte strength — higher clavulanate dose. High-dose 80–90 mg/kg/day (amox component) for recurrent otitis/sinusitis per guideline.",
       "dilution": null
     },
     {
@@ -1338,12 +1363,12 @@
         }
       ],
       "source": {
-        "title": "WHO Pocket Book of Hospital Care for Children 2013",
-        "url": "https://iris.who.int/handle/10665/44774",
+        "title": "Medscape Drug Reference (Dexamethasone)",
+        "url": "https://reference.medscape.com/drug/decadron-dexamethasone-342741",
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "Steroid — short course only. Taper if used >5 days.",
+      "notes": "Steroid. Croup: 0.6 mg/kg single dose PO/IM/IV (max 10–16 mg) — do not repeat q6h as routine. Inflammation: 0.08–0.3 mg/kg/day divided. Meningitis/airway edema higher per specialist. Short course; taper if >5 days.",
       "dilution": null
     },
     {
@@ -1429,7 +1454,7 @@
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": null,
+      "notes": "Take on empty stomach. Macrolide — may cause GI upset. Stronger concentration.",
       "dilution": null
     },
     {
@@ -1453,6 +1478,7 @@
           "max": 45.0
         },
         "allowedIntervals": [
+          6,
           8
         ],
         "defaultInterval": 8,
@@ -1469,8 +1495,8 @@
         }
       ],
       "source": {
-        "title": "WHO Model Formulary for Children 2010",
-        "url": "https://iris.who.int/handle/10665/44309",
+        "title": "Medscape Drug Reference (Flagyl/metronidazole)",
+        "url": "https://reference.medscape.com/drug/flagyl-metronidazole-342566",
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
@@ -1498,6 +1524,7 @@
           "max": 45.0
         },
         "allowedIntervals": [
+          6,
           8
         ],
         "defaultInterval": 8,
@@ -1519,7 +1546,7 @@
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": null,
+      "notes": "Avoid alcohol during treatment and 48h after. Metallic taste common. Stronger concentration.",
       "dilution": null
     },
     {
@@ -1543,6 +1570,7 @@
           "max": 45.0
         },
         "allowedIntervals": [
+          6,
           8
         ],
         "defaultInterval": 8,
@@ -1588,9 +1616,10 @@
           "max": 7.5
         },
         "allowedIntervals": [
+          8,
           24
         ],
-        "defaultInterval": 24,
+        "defaultInterval": 8,
         "maxPerDose": 240.0
       },
       "indications": [
@@ -1604,12 +1633,12 @@
         }
       ],
       "source": {
-        "title": "WHO Model Formulary for Children 2010",
-        "url": "https://iris.who.int/handle/10665/44309",
+        "title": "Medscape Drug Reference (Garamycin/gentamicin)",
+        "url": "https://reference.medscape.com/drug/gentak-garamycin-gentamicin-342517",
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "Aminoglycoside. Monitor renal function and hearing. Adjust dose in renal impairment.",
+      "notes": "Aminoglycoside. Children 2–2.5 mg/kg/dose q8h (=6–7.5 mg/kg/day). Extended q24h adult-only with monitoring. Monitor renal function, hearing. Infuse over 30–60 min.",
       "dilution": "Dilute in N.S. Infuse over 30-60 min."
     },
     {
@@ -1770,7 +1799,9 @@
           "max": 50.0
         },
         "allowedIntervals": [
-          6
+          6,
+          8,
+          12
         ],
         "defaultInterval": 6,
         "maxPerDose": 1000.0
@@ -1786,12 +1817,12 @@
         }
       ],
       "source": {
-        "title": "WHO Model Formulary for Children 2010",
-        "url": "https://iris.who.int/handle/10665/44309",
+        "title": "Medscape Drug Reference (Keflex/cephalexin)",
+        "url": "https://reference.medscape.com/drug/keflex-cephalexin-342490",
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "Cephalosporin. Give with food if GI upset.",
+      "notes": "Cephalosporin. Give with food if GI upset. May divide q8h or q12h (pharyngitis) per label.",
       "dilution": null
     },
     {
@@ -1815,7 +1846,9 @@
           "max": 50.0
         },
         "allowedIntervals": [
-          6
+          6,
+          8,
+          12
         ],
         "defaultInterval": 6,
         "maxPerDose": 1000.0
@@ -1836,7 +1869,7 @@
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": null,
+      "notes": "Cephalosporin. Give with food if GI upset. Stronger concentration — use dosing syringe. May divide q8h or q12h (pharyngitis) per label.",
       "dilution": null
     },
     {
@@ -1987,19 +2020,19 @@
         }
       ],
       "source": {
-        "title": "WHO Model Formulary for Children 2010",
-        "url": "https://iris.who.int/handle/10665/44309",
+        "title": "Medscape Drug Reference (Midazolam)",
+        "url": "https://reference.medscape.com/drug/versed-midazolam-342907",
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "Sedative, anticonvulsant. Monitor respiratory status. Have resuscitation equipment ready.",
+      "notes": "Sedative/anticonvulsant. Seizure: IV 0.1 mg/kg vs IN/IM/buccal 0.2 mg/kg (max 10 mg/dose). Sedation IV 0.05–0.1 mg/kg (max 5 mg/dose). Monitor breathing — have resuscitation ready. Onset IV 2–3 min, IN ~10 min.",
       "dilution": "For infusion: add 1cc (5mg) to 49cc N.S → syringe pump"
     },
     {
       "id": "nystatin",
       "generic": "Nystatin",
       "brand": null,
-      "category": "INJECTION",
+      "category": "ANTIBIOTIC",
       "form": "SUSPENSION",
       "route": "Oral (swish & swallow)",
       "frequency": "Every 6 hours",
@@ -2017,7 +2050,7 @@
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "Antifungal — oral thrush. Swish in mouth for 30s then swallow. Do not eat/drink for 30 min after. 1 ml (100 000 units) four times daily.",
+      "notes": "Antifungal — oral thrush. 100,000 units/mL: premature <1 mo 1 mL QID; infant 2 mL QID (1 mL each side); child 4–6 mL QID. Swish/retain 30s then swallow. Continue ≥48h after cure (7–14d total). Do not eat/drink 30 min after.",
       "dilution": null
     },
     {
@@ -2063,7 +2096,7 @@
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "Each 1cc diluted by 10 ml G/W. Infuse over 15 min.",
+      "notes": "IV paracetamol. <50 kg: 15 mg/kg q6h (max 750 mg/dose, 75 mg/kg/day). Infuse over 15 min. Hepatic risk — verify mg and mL, check pump.",
       "dilution": "1cc + 10ml G/W, infuse over 15 minutes"
     },
     {
@@ -2109,7 +2142,7 @@
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "Infusion bottle. Ready-to-use solution.",
+      "notes": "IV paracetamol. <50 kg: 15 mg/kg q6h (max 750 mg/dose, 75 mg/kg/day). Infuse over 15 min. Hepatic risk — verify mg and mL, check pump.",
       "dilution": "Use as-is or further dilute with N.S"
     },
     {
@@ -2140,7 +2173,7 @@
       },
       "indications": [
         {
-          "label": "Loading",
+          "label": "Loading (15–20 mg/kg)",
           "mgPerKg": {
             "min": 15.0,
             "max": 20.0
@@ -2148,21 +2181,21 @@
           "default": true
         },
         {
-          "label": "Maintenance (2.5-5 mg/kg twice daily, max 300 mg/day)",
+          "label": "Maintenance (2–4 mg/kg twice daily, max 300 mg/day)",
           "mgPerKg": {
-            "min": 2.5,
-            "max": 5.0
+            "min": 2.0,
+            "max": 4.0
           },
           "default": false
         }
       ],
       "source": {
-        "title": "WHO Model Formulary for Children 2010",
-        "url": "https://iris.who.int/handle/10665/44309",
+        "title": "Medscape Drug Reference (Phenytoin)",
+        "url": "https://reference.medscape.com/drug/dilantin-phenytoin-343205",
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "Anticonvulsant. IV must be in N.S only (precipitates in G/W). Filter before use. Extravasation causes tissue necrosis.",
+      "notes": "Anticonvulsant. Loading 15–20 mg/kg IV (max 1000 mg) slowly; maintenance 4–8 mg/kg/day divided BID (max 300 mg/day), start 12h post-load. IV in N.S only (precipitates in glucose). Rate ≤1 mg/kg/min. Monitor levels (10–20 mcg/mL), BP/ECG.",
       "dilution": "Dilute in N.S only. Infuse at max 1mg/kg/min. Use in-line filter."
     },
     {
@@ -2200,17 +2233,17 @@
         }
       ],
       "source": {
-        "title": "WHO Pocket Book of Hospital Care for Children 2013",
-        "url": "https://iris.who.int/handle/10665/44774",
+        "title": "Medscape Drug Reference (Mefenamic acid/Ponstel)",
+        "url": "https://reference.medscape.com/drug/ponstel-mefenamic-acid-343303",
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "NSAID. Give with food. Not for children under 6 months.",
+      "notes": "NSAID. US label ≥14y only (500 mg then 250 mg q6h PRN ≤7d). Regional pediatric use >6 mo only, 5–6.5 mg/kg/dose TID (=15–19.5 mg/kg/day), max 25 mg/kg/day, ≤7d, specialist decision. Contra <6 mo, renal/hepatic/GI disease, NSAID-asthma. Give with food.",
       "dilution": null
     },
     {
       "id": "protec",
-      "generic": "Protec (Pantoprazole/PPI)",
+      "generic": "Pantoprazole",
       "brand": "Protec",
       "category": "INJECTION",
       "form": "VIAL",
@@ -2245,12 +2278,12 @@
         }
       ],
       "source": {
-        "title": "WHO Model Formulary for Children 2010",
-        "url": "https://iris.who.int/handle/10665/44309",
+        "title": "Medscape Drug Reference (Pantoprazole)",
+        "url": "https://reference.medscape.com/drug/protonix-pantoprazole-342535",
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "Proton pump inhibitor — GI bleeding prophylaxis, GERD.",
+      "notes": "Proton pump inhibitor — GI bleeding prophylaxis, GERD. 1–4y: 0.5–1 mg/kg once daily (max 20 mg). ≥5y fixed: 20 mg QD if 15–40 kg, 40 mg QD if ≥40 kg, ≤8 wks. Give before meal. Max 40 mg/dose.",
       "dilution": "Reconstitute with N.S. Infuse over 15-30 min."
     },
     {
@@ -2318,6 +2351,7 @@
           "max": 60.0
         },
         "allowedIntervals": [
+          6,
           8
         ],
         "defaultInterval": 8,
@@ -2336,12 +2370,12 @@
         }
       ],
       "source": {
-        "title": "WHO Model Formulary for Children 2010",
-        "url": "https://iris.who.int/handle/10665/44309",
+        "title": "Medscape Drug Reference (Vancomycin)",
+        "url": "https://reference.medscape.com/drug/firvanq-vancocin-vancomycin-342573",
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "Monitor trough levels. Red Man Syndrome if infused too fast. Must be slow infusion over 60 min.",
+      "notes": "Monitor trough levels. Standard 10–15 mg/kg/dose q6–8h (=40–60 mg/kg/day). Red Man Syndrome if infused too fast. Slow infusion over ≥60 min. Adjust in renal impairment.",
       "dilution": "500mg + 5cc N.S. Further dilute in D5W or N.S. Infuse over ≥60 min."
     },
     {
@@ -2367,7 +2401,8 @@
         "allowedIntervals": [
           24
         ],
-        "defaultInterval": 24
+        "defaultInterval": 24,
+        "maxPerDose": 20.0
       },
       "indications": [
         {
@@ -2380,12 +2415,12 @@
         }
       ],
       "source": {
-        "title": "WHO Pocket Book of Hospital Care for Children 2013",
-        "url": "https://iris.who.int/handle/10665/44774",
+        "title": "WHO diarrhea guidance + Medscape review",
+        "url": "https://www.who.int/publications/i/item/9789241594215",
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": null,
+      "notes": "WHO diarrhea: fixed 10 mg/day <6 mo, 20 mg/day ≥6 mo–5y x10–14 days with ORS (not strictly weight-scaled). Calculator capped at 20 mg/dose. May cause vomiting.",
       "dilution": null
     },
     {
@@ -2425,12 +2460,12 @@
         }
       ],
       "source": {
-        "title": "WHO Pocket Book of Hospital Care for Children 2013",
-        "url": "https://iris.who.int/handle/10665/44774",
+        "title": "Medscape Drug Reference (Ondansetron/Zofran)",
+        "url": "https://reference.medscape.com/drug/zofran-ondansetron-342062",
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "Antiemetic. Use sparingly — may cause headache, constipation.",
+      "notes": "Antiemetic. General 0.1–0.15 mg/kg (max 8 mg). Chemo: 0.15 mg/kg x3 (0,4,8h, max 16 mg/dose). PONV single 0.1 mg/kg (max 4 mg <40kg). Gastroenteritis single weight-banded (2/4/8 mg). QT risk — single/low-frequency preferred over chronic q8h.",
       "dilution": null
     }
   ]
