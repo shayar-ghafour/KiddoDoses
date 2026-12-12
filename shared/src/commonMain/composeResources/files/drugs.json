@@ -20,29 +20,29 @@
       "dosing": {
         "basis": "PER_DAY",
         "mgPerKg": {
-          "min": 30.0,
-          "max": 45.0
+          "min": 10.0,
+          "max": 20.0
         },
         "allowedIntervals": [
-          8
+          8,
+          6
         ],
         "defaultInterval": 8,
-        "maxPerDose": 1500.0,
-        "maxPerDay": 3000.0
+        "maxPerDose": 800.0,
+        "maxPerDay": 2400.0
       },
       "indications": [
         {
           "label": "Standard",
           "mgPerKg": {
-            "min": 30.0,
-            "max": 45.0
+            "min": 10.0
           },
           "default": true
         },
         {
           "label": "Encephalitis / zoster (20 mg/kg/dose)",
           "mgPerKg": {
-            "min": 60.0
+            "min": 20.0
           },
           "default": false
         }
@@ -77,13 +77,15 @@
           "max": 75.0
         },
         "allowedIntervals": [
+          12,
+          8,
           6,
           4
         ],
         "defaultInterval": 6,
-        "maxPerDose": 1000.0,
+        "maxPerDose": 325.0,
         "maxPerKgPerDay": 60.0,
-        "maxPerDay": 4000.0
+        "maxPerDay": 2000.0
       },
       "indications": [
         {
@@ -125,13 +127,15 @@
           "max": 75.0
         },
         "allowedIntervals": [
+          12,
+          8,
           6,
           4
         ],
         "defaultInterval": 6,
-        "maxPerDose": 1000.0,
+        "maxPerDose": 325.0,
         "maxPerKgPerDay": 60.0,
-        "maxPerDay": 4000.0
+        "maxPerDay": 2000.0
       },
       "indications": [
         {
@@ -169,7 +173,8 @@
       "dosing": {
         "basis": "PER_DOSE",
         "mgPerKg": {
-          "min": 0.01
+          "min": 0.01,
+          "max": 0.05
         },
         "allowedIntervals": [
           24
@@ -219,20 +224,30 @@
       "dosing": {
         "basis": "PER_DAY",
         "mgPerKg": {
-          "min": 0.8
+          "min": 0.5,
+          "max": 0.8
         },
         "allowedIntervals": [
+          8,
           6,
-          8
+          4
         ],
         "defaultInterval": 6,
-        "maxPerDose": 5.0
+        "maxPerDose": 5.0,
+        "maxPerDay": 12.0
       },
       "indications": [
         {
-          "label": "Standard",
+          "label": "Allergic rhinitis: 0.5 mg/kg/day",
           "mgPerKg": {
-            "min": 0.8
+            "min": 0.5
+          },
+          "default": false
+        },
+        {
+          "label": "Urticaria: 0.5 mg/kg/day",
+          "mgPerKg": {
+            "min": 0.5
           },
           "default": true
         }
@@ -268,9 +283,10 @@
         },
         "allowedIntervals": [
           8,
+          12,
           24
         ],
-        "defaultInterval": 8,
+        "defaultInterval": 12,
         "maxPerDose": 1500.0,
         "maxPerDay": 1500.0
       },
@@ -315,9 +331,10 @@
         },
         "allowedIntervals": [
           8,
+          12,
           24
         ],
-        "defaultInterval": 8,
+        "defaultInterval": 12,
         "maxPerDose": 1500.0,
         "maxPerDay": 1500.0
       },
@@ -358,28 +375,38 @@
         "basis": "PER_DOSE",
         "mgPerKg": {
           "min": 5.0,
-          "max": 6.0
+          "max": 18.0
         },
         "allowedIntervals": [
           6,
+          8,
+          12,
           24
         ],
-        "defaultInterval": 24,
+        "defaultInterval": 6,
         "maxPerDose": 300.0
       },
       "indications": [
         {
-          "label": "Loading",
+          "label": "Loading Dose",
           "mgPerKg": {
             "min": 5.0,
             "max": 6.0
           },
+          "default": false
+        },
+        {
+          "label": "Maintenance (10 mg/kg/day)",
+          "mgPerKg": {
+            "min": 10.0
+          },
           "default": true
         },
         {
-          "label": "Maintenance (5 mg/kg every 6 hours)",
+          "label": "Neonatal Apnea (maintenace)",
           "mgPerKg": {
-            "min": 5.0
+            "min": 3.0,
+            "max": 6.0
           },
           "default": false
         }
@@ -410,10 +437,11 @@
       "dosing": {
         "basis": "PER_DAY",
         "mgPerKg": {
-          "min": 60.0,
-          "max": 120.0
+          "min": 30.0,
+          "max": 45.0
         },
         "allowedIntervals": [
+          12,
           8
         ],
         "defaultInterval": 8,
@@ -422,12 +450,19 @@
       },
       "indications": [
         {
-          "label": "Standard",
+          "label": "Standard infections (>3 mo, <40 kg)",
           "mgPerKg": {
-            "min": 60.0,
-            "max": 120.0
+            "min": 20.0,
+            "max": 45.0
           },
           "default": true
+        },
+        {
+          "label": "Infants (≤3 mo)",
+          "mgPerKg": {
+            "min": 30.0
+          },
+          "default": false
         }
       ],
       "source": {
@@ -469,7 +504,7 @@
       },
       "indications": [
         {
-          "label": "Standard",
+          "label": "Standard infections (>3 mo, <40 kg)",
           "mgPerKg": {
             "min": 20.0,
             "max": 45.0
@@ -477,18 +512,9 @@
           "default": true
         },
         {
-          "label": "Mild infection",
+          "label": "Infants (≤3 mo)",
           "mgPerKg": {
-            "min": 20.0,
-            "max": 25.0
-          },
-          "default": false
-        },
-        {
-          "label": "Severe or otitis media",
-          "mgPerKg": {
-            "min": 40.0,
-            "max": 45.0
+            "min": 30.0
           },
           "default": false
         }
@@ -532,7 +558,7 @@
       },
       "indications": [
         {
-          "label": "Standard",
+          "label": "Standard infections (>3 mo, <40 kg)",
           "mgPerKg": {
             "min": 20.0,
             "max": 45.0
@@ -540,18 +566,9 @@
           "default": true
         },
         {
-          "label": "Mild infection",
+          "label": "Infants (≤3 mo)",
           "mgPerKg": {
-            "min": 20.0,
-            "max": 25.0
-          },
-          "default": false
-        },
-        {
-          "label": "Severe or otitis media",
-          "mgPerKg": {
-            "min": 40.0,
-            "max": 45.0
+            "min": 30.0
           },
           "default": false
         }
@@ -582,8 +599,8 @@
       "dosing": {
         "basis": "PER_DAY",
         "mgPerKg": {
-          "min": 60.0,
-          "max": 120.0
+          "min": 20.0,
+          "max": 45.0
         },
         "allowedIntervals": [
           8
@@ -594,12 +611,26 @@
       },
       "indications": [
         {
-          "label": "Standard",
+          "label": "Standard infections (>3 mo, <40 kg)",
           "mgPerKg": {
-            "min": 60.0,
-            "max": 120.0
+            "min": 20.0,
+            "max": 45.0
           },
           "default": true
+        },
+        {
+          "label": "Infants (≤3 mo)",
+          "mgPerKg": {
+            "min": 30.0
+          },
+          "default": false
+        },
+        {
+          "label": "Sever infection",
+          "mgPerKg": {
+            "min": 45.0
+          },
+          "default": false
         }
       ],
       "source": {
@@ -628,7 +659,7 @@
       "dosing": {
         "basis": "PER_DAY",
         "mgPerKg": {
-          "min": 100.0,
+          "min": 50.0,
           "max": 200.0
         },
         "allowedIntervals": [
@@ -643,8 +674,8 @@
         {
           "label": "Standard",
           "mgPerKg": {
-            "min": 100.0,
-            "max": 200.0
+            "min": 50.0,
+            "max": 100.0
           },
           "default": true
         },
@@ -818,8 +849,8 @@
       "dosing": {
         "basis": "PER_DAY",
         "mgPerKg": {
-          "min": 5.0,
-          "max": 12.0
+          "min": 10.0,
+          "max": 30.0
         },
         "allowedIntervals": [
           24
@@ -829,21 +860,21 @@
       },
       "indications": [
         {
-          "label": "Standard Day 1 (10 mg/kg)",
+          "label": "Standard Day 1 (30 mg/kg)",
           "mgPerKg": {
-            "min": 10.0
+            "min": 30.0
           },
           "default": true
         },
         {
-          "label": "Days 2–5 (5 mg/kg/day)",
+          "label": "Days 2–5 (10 mg/kg/day)",
           "mgPerKg": {
-            "min": 5.0
+            "min": 10.0
           },
           "default": false
         },
         {
-          "label": "Pharyngitis (12 mg/kg/day x5d)",
+          "label": "Pharyngitis/Acute bacterial sinusitis (12 mg/kg/day x5d)",
           "mgPerKg": {
             "min": 12.0
           },
@@ -876,8 +907,8 @@
       "dosing": {
         "basis": "PER_DAY",
         "mgPerKg": {
-          "min": 5.0,
-          "max": 12.0
+          "min": 10.0,
+          "max": 30.0
         },
         "allowedIntervals": [
           24
@@ -887,21 +918,21 @@
       },
       "indications": [
         {
-          "label": "Standard Day 1 (10 mg/kg)",
+          "label": "Standard Day 1 (30 mg/kg)",
           "mgPerKg": {
-            "min": 10.0
+            "min": 30.0
           },
           "default": true
         },
         {
-          "label": "Days 2–5 (5 mg/kg/day)",
+          "label": "Days 2–5 (10 mg/kg/day)",
           "mgPerKg": {
-            "min": 5.0
+            "min": 10.0
           },
           "default": false
         },
         {
-          "label": "Pharyngitis (12 mg/kg/day x5d)",
+          "label": "Pharyngitis/Acute bacterial sinusitis (12 mg/kg/day x5d)",
           "mgPerKg": {
             "min": 12.0
           },
@@ -2221,7 +2252,7 @@
       "route": "IV infusion",
       "frequency": "Every 6 hours",
       "concentration": {
-        "amount": 500.0,
+        "amount": 1000.0,
         "amountUnit": "mg",
         "volume": 100.0,
         "volumeUnit": "ml"

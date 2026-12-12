@@ -1,8 +1,8 @@
 {
   "datasetVersion": "2026.12.16",
-  "sha256": "846738652dd90acfaffebe09c79bd796580c513cb56821c11fef868087926a09",
+  "sha256": "41758bc5844507323095ef64e46097bfb5e7a27935091b0dd74ab2155a8a37db",
   "url": "https://raw.githubusercontent.com/shayar-ghafour/KiddoDoses/master/remote/drugs.json",
-  "size": 70461,
+  "size": 71215,
   "minAppSchema": 1,
-  "changelog": "Round2 enrichment: erythromycin 50 to 30-50 + severe indication, azithromycin 5-12 with Day1/Days2-5/pharyngitis, bactrim/vanco/dexon/hc indications, ponstan mg max + maxPerDose 250, intervals for aminophylline/phenytoin/ampicillin, maxPerDay caps for 30+ entries"
+  "changelog": ""
 }
