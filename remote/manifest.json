@@ -1,0 +1,8 @@
+{
+  "datasetVersion": "2026.12.13",
+  "sha256": "ece4dd2f5be95052db7acb443d0a3bef3528660d64f4e4b9cc91e5ef2093c709",
+  "url": "https://raw.githubusercontent.com/shayar-ghafour/KiddoDoses/master/remote/drugs.json",
+  "size": 60131,
+  "minAppSchema": 1,
+  "changelog": "Remove age-based dosing; 52 weight-based drugs"
+}

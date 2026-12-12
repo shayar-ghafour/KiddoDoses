@@ -1,0 +1,32 @@
+*.iml
+.kotlin
+.gradle
+**/build/
+xcuserdata
+!src/**/build/
+local.properties
+.idea
+.DS_Store
+captures
+.externalNativeBuild
+.cxx
+*.xcodeproj/*
+!*.xcodeproj/project.pbxproj
+!*.xcodeproj/xcshareddata/
+!*.xcodeproj/project.xcworkspace/
+!*.xcworkspace/contents.xcworkspacedata
+**/xcshareddata/WorkspaceSettings.xcsettings
+node_modules/
+
+# Claude local per-command permission grants
+.claude/settings.local.json
+
+# Internal / private — never publish
+PLAN.md
+kiddo-doses-v2-plan.md
+docs/
+steps/
+store/
+tools/convert_drugs.py
+tools/parity_check.py
+tools/make_manifest.py

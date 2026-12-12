@@ -1,0 +1,2437 @@
+{
+  "schemaVersion": 1,
+  "datasetVersion": "2026.12.13",
+  "generated": "2026-12-13",
+  "drugs": [
+    {
+      "id": "acyclovir",
+      "generic": "Acyclovir",
+      "brand": "Zovirax",
+      "category": "INJECTION",
+      "form": "VIAL",
+      "route": "IV infusion",
+      "frequency": "Every 8 hours",
+      "concentration": {
+        "amount": 250.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "cc"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 30.0,
+          "max": 45.0
+        },
+        "allowedIntervals": [
+          8
+        ],
+        "defaultInterval": 8,
+        "maxPerDose": 1500.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 30.0,
+            "max": 45.0
+          },
+          "default": true
+        },
+        {
+          "label": "Encephalitis / zoster (20 mg/kg/dose)",
+          "mgPerKg": {
+            "min": 60.0
+          },
+          "default": false
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Antiviral — HSV, VZV. Ensure adequate hydration. Monitor renal function.",
+      "dilution": "250mg + 5cc sterile water. Further dilute and infuse over 1 hour."
+    },
+    {
+      "id": "adol_125",
+      "generic": "Paracetamol (Acetaminophen)",
+      "brand": "Adol",
+      "category": "SYRUP",
+      "form": "SYRUP",
+      "route": "Oral",
+      "frequency": "Every 6 or 4 hours",
+      "concentration": {
+        "amount": 125.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 60.0,
+          "max": 75.0
+        },
+        "allowedIntervals": [
+          6,
+          4
+        ],
+        "defaultInterval": 6,
+        "maxPerDose": 1000.0,
+        "maxPerKgPerDay": 60.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 60.0,
+            "max": 75.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Pocket Book of Hospital Care for Children 2013",
+        "url": "https://iris.who.int/handle/10665/44774",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Child concentration. Max 4 doses/day.",
+      "dilution": null
+    },
+    {
+      "id": "adol_250",
+      "generic": "Paracetamol (Acetaminophen)",
+      "brand": "Adol",
+      "category": "SYRUP",
+      "form": "SYRUP",
+      "route": "Oral",
+      "frequency": "Every 6 or 4 hours",
+      "concentration": {
+        "amount": 250.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 60.0,
+          "max": 75.0
+        },
+        "allowedIntervals": [
+          6,
+          4
+        ],
+        "defaultInterval": 6,
+        "maxPerDose": 1000.0,
+        "maxPerKgPerDay": 60.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 60.0,
+            "max": 75.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Pocket Book of Hospital Care for Children 2013",
+        "url": "https://iris.who.int/handle/10665/44774",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Stronger concentration — for older children.",
+      "dilution": null
+    },
+    {
+      "id": "adrenalin",
+      "generic": "Adrenaline (Epinephrine)",
+      "brand": null,
+      "category": "INJECTION",
+      "form": "AMPOULE",
+      "route": "IV / IM / Subcutaneous",
+      "frequency": "Once daily",
+      "concentration": {
+        "amount": 1.0,
+        "amountUnit": "mg",
+        "volume": 1.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DOSE",
+        "mgPerKg": {
+          "min": 0.01
+        },
+        "allowedIntervals": [
+          24
+        ],
+        "defaultInterval": 24,
+        "maxPerDose": 0.5
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 0.01
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "1:1000 (IM) or 1:10,000 (IV). Emergency use only. Monitor HR/BP closely.",
+      "dilution": "For IV: dilute 1mg in 10cc N.S = 0.1mg/ml"
+    },
+    {
+      "id": "allermine",
+      "generic": "Chlorpheniramine",
+      "brand": "Allermine",
+      "category": "INJECTION",
+      "form": "AMPOULE",
+      "route": "IV / IM",
+      "frequency": "Every 6 or 8 hours",
+      "concentration": {
+        "amount": 10.0,
+        "amountUnit": "mg",
+        "volume": 1.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 1.0
+        },
+        "allowedIntervals": [
+          6,
+          8
+        ],
+        "defaultInterval": 6,
+        "maxPerDose": 10.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 1.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Antihistamine — allergic reactions, anaphylaxis adjunct. May cause drowsiness.",
+      "dilution": "May give IM undiluted. IV: dilute in N.S, give slow push."
+    },
+    {
+      "id": "amikacin_100",
+      "generic": "Amikacin",
+      "brand": null,
+      "category": "INJECTION",
+      "form": "AMPOULE",
+      "route": "IV / IM",
+      "frequency": "Once daily",
+      "concentration": {
+        "amount": 100.0,
+        "amountUnit": "mg",
+        "volume": 2.0,
+        "volumeUnit": "cc"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 15.0,
+          "max": 20.0
+        },
+        "allowedIntervals": [
+          24
+        ],
+        "defaultInterval": 24,
+        "maxPerDose": 1500.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 15.0,
+            "max": 20.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Aminoglycoside. Monitor renal function. Adjust interval in renal impairment.",
+      "dilution": "May dilute in N.S and infuse over 30 min"
+    },
+    {
+      "id": "amikacin_500",
+      "generic": "Amikacin",
+      "brand": null,
+      "category": "INJECTION",
+      "form": "AMPOULE",
+      "route": "IV / IM",
+      "frequency": "Once daily",
+      "concentration": {
+        "amount": 500.0,
+        "amountUnit": "mg",
+        "volume": 2.0,
+        "volumeUnit": "cc"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 15.0,
+          "max": 20.0
+        },
+        "allowedIntervals": [
+          24
+        ],
+        "defaultInterval": 24,
+        "maxPerDose": 1500.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 15.0,
+            "max": 20.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": null,
+      "dilution": "500mg/2cc + 3cc N.S → slow IV over 30 min"
+    },
+    {
+      "id": "aminophyline",
+      "generic": "Aminophylline",
+      "brand": null,
+      "category": "INJECTION",
+      "form": "AMPOULE",
+      "route": "IV infusion",
+      "frequency": "Once daily",
+      "concentration": {
+        "amount": 250.0,
+        "amountUnit": "mg",
+        "volume": 10.0,
+        "volumeUnit": "cc"
+      },
+      "dosing": {
+        "basis": "PER_DOSE",
+        "mgPerKg": {
+          "min": 5.0,
+          "max": 6.0
+        },
+        "allowedIntervals": [
+          24
+        ],
+        "defaultInterval": 24,
+        "maxPerDose": 300.0
+      },
+      "indications": [
+        {
+          "label": "Loading",
+          "mgPerKg": {
+            "min": 5.0,
+            "max": 6.0
+          },
+          "default": true
+        },
+        {
+          "label": "Maintenance (5 mg/kg every 6 hours)",
+          "mgPerKg": {
+            "min": 5.0
+          },
+          "default": false
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Asthma — loading dose followed by infusion. Monitor theophylline levels.",
+      "dilution": "Dilute in N.S or G/W. Infuse over 20-30 min"
+    },
+    {
+      "id": "amoxicillin_inj",
+      "generic": "Amoxicillin",
+      "brand": null,
+      "category": "INJECTION",
+      "form": "VIAL",
+      "route": "IV / IM",
+      "frequency": "Every 8 hours",
+      "concentration": {
+        "amount": 1000.0,
+        "amountUnit": "mg",
+        "volume": 10.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 60.0,
+          "max": 120.0
+        },
+        "allowedIntervals": [
+          8
+        ],
+        "defaultInterval": 8,
+        "maxPerDose": 1000.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 60.0,
+            "max": 120.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": null,
+      "dilution": "vial 1g + 10cc N.S"
+    },
+    {
+      "id": "amoxil_125",
+      "generic": "Amoxicillin",
+      "brand": "Amoxil",
+      "category": "ANTIBIOTIC",
+      "form": "SUSPENSION",
+      "route": "Oral",
+      "frequency": "Every 8 or 12 hours",
+      "concentration": {
+        "amount": 125.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 20.0,
+          "max": 45.0
+        },
+        "allowedIntervals": [
+          8,
+          12
+        ],
+        "defaultInterval": 8,
+        "maxPerDose": 500.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 20.0,
+            "max": 45.0
+          },
+          "default": true
+        },
+        {
+          "label": "Mild infection",
+          "mgPerKg": {
+            "min": 20.0,
+            "max": 25.0
+          },
+          "default": false
+        },
+        {
+          "label": "Severe or otitis media",
+          "mgPerKg": {
+            "min": 40.0,
+            "max": 45.0
+          },
+          "default": false
+        }
+      ],
+      "source": {
+        "title": "FDA prescribing information via DailyMed",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Give with food to reduce GI upset. Complete the full course.",
+      "dilution": null
+    },
+    {
+      "id": "amoxil_250",
+      "generic": "Amoxicillin",
+      "brand": "Amoxil",
+      "category": "ANTIBIOTIC",
+      "form": "SUSPENSION",
+      "route": "Oral",
+      "frequency": "Every 8 or 12 hours",
+      "concentration": {
+        "amount": 250.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 20.0,
+          "max": 45.0
+        },
+        "allowedIntervals": [
+          8,
+          12
+        ],
+        "defaultInterval": 8,
+        "maxPerDose": 1000.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 20.0,
+            "max": 45.0
+          },
+          "default": true
+        },
+        {
+          "label": "Mild infection",
+          "mgPerKg": {
+            "min": 20.0,
+            "max": 25.0
+          },
+          "default": false
+        },
+        {
+          "label": "Severe or otitis media",
+          "mgPerKg": {
+            "min": 40.0,
+            "max": 45.0
+          },
+          "default": false
+        }
+      ],
+      "source": {
+        "title": "FDA prescribing information via DailyMed",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Stronger concentration — use for older children.",
+      "dilution": null
+    },
+    {
+      "id": "amoxil_vial",
+      "generic": "Amoxicillin",
+      "brand": "Amoxil",
+      "category": "INJECTION",
+      "form": "VIAL",
+      "route": "IV / IM",
+      "frequency": "Every 8 hours",
+      "concentration": {
+        "amount": 500.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "cc"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 60.0,
+          "max": 120.0
+        },
+        "allowedIntervals": [
+          8
+        ],
+        "defaultInterval": 8,
+        "maxPerDose": 1000.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 60.0,
+            "max": 120.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": null,
+      "dilution": "500mg + 5cc sterile water. Give slowly IV over 3-5 min."
+    },
+    {
+      "id": "ampicillin_vial",
+      "generic": "Ampicillin",
+      "brand": null,
+      "category": "INJECTION",
+      "form": "VIAL",
+      "route": "IV / IM",
+      "frequency": "Every 6 hours",
+      "concentration": {
+        "amount": 500.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "cc"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 200.0
+        },
+        "allowedIntervals": [
+          6
+        ],
+        "defaultInterval": 6,
+        "maxPerDose": 2000.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 200.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": null,
+      "dilution": "500mg + 5cc N.S. Give slowly IV over 3-5 min."
+    },
+    {
+      "id": "ampiclox_125",
+      "generic": "Ampicillin + Cloxacillin",
+      "brand": "Ampiclox",
+      "category": "ANTIBIOTIC",
+      "form": "SUSPENSION",
+      "route": "Oral",
+      "frequency": "Every 6 hours",
+      "concentration": {
+        "amount": 125.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 100.0,
+          "max": 200.0
+        },
+        "allowedIntervals": [
+          6
+        ],
+        "defaultInterval": 6,
+        "maxPerDose": 500.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 100.0,
+            "max": 200.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Broad spectrum — covers gram-positive and some gram-negative.",
+      "dilution": null
+    },
+    {
+      "id": "ampiclox_250",
+      "generic": "Ampicillin + Cloxacillin",
+      "brand": "Ampiclox",
+      "category": "ANTIBIOTIC",
+      "form": "SUSPENSION",
+      "route": "Oral",
+      "frequency": "Every 6 hours",
+      "concentration": {
+        "amount": 250.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 100.0,
+          "max": 200.0
+        },
+        "allowedIntervals": [
+          6
+        ],
+        "defaultInterval": 6,
+        "maxPerDose": 1000.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 100.0,
+            "max": 200.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": null,
+      "dilution": null
+    },
+    {
+      "id": "atropine",
+      "generic": "Atropine Sulfate",
+      "brand": null,
+      "category": "INJECTION",
+      "form": "AMPOULE",
+      "route": "IV / IM",
+      "frequency": "Once daily",
+      "concentration": {
+        "amount": 0.6,
+        "amountUnit": "mg",
+        "volume": 1.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DOSE",
+        "mgPerKg": {
+          "min": 0.02
+        },
+        "allowedIntervals": [
+          24
+        ],
+        "defaultInterval": 24,
+        "maxPerDose": 0.5
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 0.02
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Emergency: bradycardia, organophosphate poisoning. Dries secretions.",
+      "dilution": "May give undiluted IV push slowly"
+    },
+    {
+      "id": "azithromycin_100",
+      "generic": "Azithromycin",
+      "brand": null,
+      "category": "ANTIBIOTIC",
+      "form": "SUSPENSION",
+      "route": "Oral",
+      "frequency": "Once daily",
+      "concentration": {
+        "amount": 100.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 10.0
+        },
+        "allowedIntervals": [
+          24
+        ],
+        "defaultInterval": 24,
+        "maxPerDose": 500.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 10.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Give on empty stomach. Typically 3-5 day course.",
+      "dilution": null
+    },
+    {
+      "id": "azithromycin_200",
+      "generic": "Azithromycin",
+      "brand": null,
+      "category": "ANTIBIOTIC",
+      "form": "SUSPENSION",
+      "route": "Oral",
+      "frequency": "Once daily",
+      "concentration": {
+        "amount": 200.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 10.0
+        },
+        "allowedIntervals": [
+          24
+        ],
+        "defaultInterval": 24,
+        "maxPerDose": 500.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 10.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": null,
+      "dilution": null
+    },
+    {
+      "id": "bactrim",
+      "generic": "Co-trimoxazole (TMP/SMX)",
+      "brand": "Bactrim",
+      "category": "ANTIBIOTIC",
+      "form": "SUSPENSION",
+      "route": "Oral",
+      "frequency": "Every 12 hours",
+      "concentration": {
+        "amount": 240.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 8.0
+        },
+        "allowedIntervals": [
+          12
+        ],
+        "defaultInterval": 12,
+        "maxPerDose": 960.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 8.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Based on trimethoprim component. Ensure adequate hydration.",
+      "dilution": null
+    },
+    {
+      "id": "butadiene",
+      "generic": "Salbutamol",
+      "brand": "Butadiene",
+      "category": "SYRUP",
+      "form": "SYRUP",
+      "route": "Oral",
+      "frequency": "Every 6 or 8 hours",
+      "concentration": {
+        "amount": 2.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 0.4,
+          "max": 0.8
+        },
+        "allowedIntervals": [
+          6,
+          8
+        ],
+        "defaultInterval": 6,
+        "maxPerDose": 4.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 0.4,
+            "max": 0.8
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Pocket Book of Hospital Care for Children 2013",
+        "url": "https://iris.who.int/handle/10665/44774",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Bronchodilator. May cause tachycardia, jitteriness.",
+      "dilution": null
+    },
+    {
+      "id": "calcium_gluconate",
+      "generic": "Calcium Gluconate 10%",
+      "brand": null,
+      "category": "INJECTION",
+      "form": "VIAL",
+      "route": "IV infusion",
+      "frequency": "Once daily",
+      "concentration": {
+        "amount": 100.0,
+        "amountUnit": "mg",
+        "volume": 1.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DOSE",
+        "mgPerKg": {
+          "min": 50.0,
+          "max": 100.0
+        },
+        "allowedIntervals": [
+          24
+        ],
+        "defaultInterval": 24,
+        "maxPerDose": 2000.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 50.0,
+            "max": 100.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Hypocalcemia, hyperkalemia, hypermagnesemia. Extravasation causes necrosis!",
+      "dilution": "Dilute in D5W or N.S. Infuse slowly over 10-20 min."
+    },
+    {
+      "id": "cefodox",
+      "generic": "Cefpodoxime",
+      "brand": "Cefodox",
+      "category": "ANTIBIOTIC",
+      "form": "SUSPENSION",
+      "route": "Oral",
+      "frequency": "Every 12 hours",
+      "concentration": {
+        "amount": 100.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 10.0
+        },
+        "allowedIntervals": [
+          12
+        ],
+        "defaultInterval": 12,
+        "maxPerDose": 400.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 10.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "FDA prescribing information via DailyMed",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Give with food. Cephalosporin — may cause GI upset.",
+      "dilution": null
+    },
+    {
+      "id": "ceftazidim",
+      "generic": "Ceftazidime",
+      "brand": null,
+      "category": "INJECTION",
+      "form": "VIAL",
+      "route": "IV / IM",
+      "frequency": "Every 8 hours",
+      "concentration": {
+        "amount": 1000.0,
+        "amountUnit": "mg",
+        "volume": 10.0,
+        "volumeUnit": "cc"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 90.0,
+          "max": 150.0
+        },
+        "allowedIntervals": [
+          8
+        ],
+        "defaultInterval": 8,
+        "maxPerDose": 2000.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 90.0,
+            "max": 150.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Third-generation cephalosporin. Pseudomonas coverage.",
+      "dilution": "1gm + 10cc sterile water. IV over 3-5 min or infusion."
+    },
+    {
+      "id": "ceftriaxone",
+      "generic": "Ceftriaxone",
+      "brand": null,
+      "category": "INJECTION",
+      "form": "VIAL",
+      "route": "IV / IM",
+      "frequency": "Once daily or every 12 hours",
+      "concentration": {
+        "amount": 1000.0,
+        "amountUnit": "mg",
+        "volume": 10.0,
+        "volumeUnit": "cc"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 50.0,
+          "max": 100.0
+        },
+        "allowedIntervals": [
+          24,
+          12
+        ],
+        "defaultInterval": 24,
+        "maxPerDose": 4000.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 50.0,
+            "max": 100.0
+          },
+          "default": true
+        },
+        {
+          "label": "Skin and soft tissue",
+          "mgPerKg": {
+            "min": 50.0
+          },
+          "default": false
+        },
+        {
+          "label": "Meningitis",
+          "mgPerKg": {
+            "min": 100.0
+          },
+          "default": false
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Third-generation cephalosporin. Do not give with calcium-containing IV fluids in neonates.",
+      "dilution": "1g + 10cc N.S. IV over 2-4 min or infusion over 15-30 min."
+    },
+    {
+      "id": "claforan",
+      "generic": "Cefotaxime",
+      "brand": "Claforan",
+      "category": "INJECTION",
+      "form": "VIAL",
+      "route": "IV / IM",
+      "frequency": "Every 6 or 8 hours",
+      "concentration": {
+        "amount": 1000.0,
+        "amountUnit": "mg",
+        "volume": 10.0,
+        "volumeUnit": "cc"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 200.0,
+          "max": 400.0
+        },
+        "allowedIntervals": [
+          6,
+          8
+        ],
+        "defaultInterval": 6,
+        "maxPerDose": 2000.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 200.0,
+            "max": 400.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Third-generation cephalosporin. Broad spectrum.",
+      "dilution": "1g + 10cc sterile water. IV over 3-5 min or infusion."
+    },
+    {
+      "id": "coamoxiclav_312",
+      "generic": "Co-amoxiclav (Amoxicillin/Clavulanate)",
+      "brand": "Augmentin",
+      "category": "ANTIBIOTIC",
+      "form": "SUSPENSION",
+      "route": "Oral",
+      "frequency": "Every 12 hours",
+      "concentration": {
+        "amount": 312.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 25.0,
+          "max": 45.0
+        },
+        "allowedIntervals": [
+          12
+        ],
+        "defaultInterval": 12,
+        "maxPerDose": 1500.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 25.0,
+            "max": 45.0
+          },
+          "default": true
+        },
+        {
+          "label": "Less severe",
+          "mgPerKg": {
+            "min": 25.0
+          },
+          "default": false
+        },
+        {
+          "label": "Otitis, sinusitis, LRTI",
+          "mgPerKg": {
+            "min": 45.0
+          },
+          "default": false
+        }
+      ],
+      "source": {
+        "title": "FDA prescribing information via DailyMed",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Stronger than amoxicillin alone. Give with food.",
+      "dilution": null
+    },
+    {
+      "id": "coamoxiclav_457",
+      "generic": "Co-amoxiclav (Amoxicillin/Clavulanate)",
+      "brand": "Augmentin Forte",
+      "category": "ANTIBIOTIC",
+      "form": "SUSPENSION",
+      "route": "Oral",
+      "frequency": "Every 12 hours",
+      "concentration": {
+        "amount": 457.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 25.0,
+          "max": 45.0
+        },
+        "allowedIntervals": [
+          12
+        ],
+        "defaultInterval": 12,
+        "maxPerDose": 1500.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 25.0,
+            "max": 45.0
+          },
+          "default": true
+        },
+        {
+          "label": "Less severe",
+          "mgPerKg": {
+            "min": 25.0
+          },
+          "default": false
+        },
+        {
+          "label": "Otitis, sinusitis, LRTI",
+          "mgPerKg": {
+            "min": 45.0
+          },
+          "default": false
+        }
+      ],
+      "source": {
+        "title": "FDA prescribing information via DailyMed",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Forte strength — higher clavulanate dose.",
+      "dilution": null
+    },
+    {
+      "id": "dexon",
+      "generic": "Dexamethasone",
+      "brand": "Dexon",
+      "category": "SYRUP",
+      "form": "SYRUP",
+      "route": "Oral",
+      "frequency": "Every 6 or 12 hours",
+      "concentration": {
+        "amount": 0.5,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 0.6,
+          "max": 1.2
+        },
+        "allowedIntervals": [
+          6,
+          12
+        ],
+        "defaultInterval": 6,
+        "maxPerDose": 16.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 0.6,
+            "max": 1.2
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Pocket Book of Hospital Care for Children 2013",
+        "url": "https://iris.who.int/handle/10665/44774",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Steroid — short course only. Taper if used >5 days.",
+      "dilution": null
+    },
+    {
+      "id": "erythromycin_125",
+      "generic": "Erythromycin",
+      "brand": null,
+      "category": "ANTIBIOTIC",
+      "form": "SUSPENSION",
+      "route": "Oral",
+      "frequency": "Every 6 hours",
+      "concentration": {
+        "amount": 125.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 50.0
+        },
+        "allowedIntervals": [
+          6
+        ],
+        "defaultInterval": 6,
+        "maxPerDose": 2000.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 50.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Take on empty stomach. Macrolide — may cause GI upset.",
+      "dilution": null
+    },
+    {
+      "id": "erythromycin_250",
+      "generic": "Erythromycin",
+      "brand": null,
+      "category": "ANTIBIOTIC",
+      "form": "SUSPENSION",
+      "route": "Oral",
+      "frequency": "Every 6 hours",
+      "concentration": {
+        "amount": 250.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 50.0
+        },
+        "allowedIntervals": [
+          6
+        ],
+        "defaultInterval": 6,
+        "maxPerDose": 2000.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 50.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": null,
+      "dilution": null
+    },
+    {
+      "id": "flagyl_125",
+      "generic": "Metronidazole",
+      "brand": "Flagyl",
+      "category": "ANTIBIOTIC",
+      "form": "SUSPENSION",
+      "route": "Oral",
+      "frequency": "Every 8 hours",
+      "concentration": {
+        "amount": 125.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 22.5,
+          "max": 45.0
+        },
+        "allowedIntervals": [
+          8
+        ],
+        "defaultInterval": 8,
+        "maxPerDose": 500.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 22.5,
+            "max": 45.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Avoid alcohol during treatment and 48h after. Metallic taste common.",
+      "dilution": null
+    },
+    {
+      "id": "flagyl_200",
+      "generic": "Metronidazole",
+      "brand": "Flagyl",
+      "category": "ANTIBIOTIC",
+      "form": "SUSPENSION",
+      "route": "Oral",
+      "frequency": "Every 8 hours",
+      "concentration": {
+        "amount": 200.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 22.5,
+          "max": 45.0
+        },
+        "allowedIntervals": [
+          8
+        ],
+        "defaultInterval": 8,
+        "maxPerDose": 500.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 22.5,
+            "max": 45.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": null,
+      "dilution": null
+    },
+    {
+      "id": "flagyl_iv",
+      "generic": "Metronidazole",
+      "brand": "Flagyl",
+      "category": "INJECTION",
+      "form": "VIAL",
+      "route": "IV infusion",
+      "frequency": "Every 8 hours",
+      "concentration": {
+        "amount": 500.0,
+        "amountUnit": "mg",
+        "volume": 100.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 22.5,
+          "max": 45.0
+        },
+        "allowedIntervals": [
+          8
+        ],
+        "defaultInterval": 8,
+        "maxPerDose": 500.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 22.5,
+            "max": 45.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Anaerobic coverage. Ready-to-use infusion bag.",
+      "dilution": "Ready-to-use. No dilution required."
+    },
+    {
+      "id": "garamycin",
+      "generic": "Gentamicin",
+      "brand": "Garamycin",
+      "category": "INJECTION",
+      "form": "AMPOULE",
+      "route": "IV / IM",
+      "frequency": "Once daily",
+      "concentration": {
+        "amount": 80.0,
+        "amountUnit": "mg",
+        "volume": 2.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 6.0,
+          "max": 7.5
+        },
+        "allowedIntervals": [
+          24
+        ],
+        "defaultInterval": 24,
+        "maxPerDose": 240.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 6.0,
+            "max": 7.5
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Aminoglycoside. Monitor renal function and hearing. Adjust dose in renal impairment.",
+      "dilution": "Dilute in N.S. Infuse over 30-60 min."
+    },
+    {
+      "id": "hc_vial",
+      "generic": "Hydrocortisone",
+      "brand": "H.C",
+      "category": "INJECTION",
+      "form": "VIAL",
+      "route": "IV / IM",
+      "frequency": "Every 6 hours",
+      "concentration": {
+        "amount": 100.0,
+        "amountUnit": "mg",
+        "volume": 2.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 4.0,
+          "max": 8.0
+        },
+        "allowedIntervals": [
+          6
+        ],
+        "defaultInterval": 6,
+        "maxPerDose": 100.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 4.0,
+            "max": 8.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Steroid. Stress dosing for adrenal insufficiency. Shock.",
+      "dilution": "100mg + 2ml N.S. IV push slowly or add to infusion."
+    },
+    {
+      "id": "ibuprofen_100",
+      "generic": "Ibuprofen",
+      "brand": null,
+      "category": "SYRUP",
+      "form": "SYRUP",
+      "route": "Oral",
+      "frequency": "Every 6 or 8 hours",
+      "concentration": {
+        "amount": 100.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 20.0,
+          "max": 40.0
+        },
+        "allowedIntervals": [
+          6,
+          8
+        ],
+        "defaultInterval": 6,
+        "maxPerDose": 400.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 20.0,
+            "max": 40.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Pocket Book of Hospital Care for Children 2013",
+        "url": "https://iris.who.int/handle/10665/44774",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Give with food or milk. Max 3 doses/day. Contraindicated in dehydration.",
+      "dilution": null
+    },
+    {
+      "id": "ibuprofen_drops",
+      "generic": "Ibuprofen",
+      "brand": null,
+      "category": "SYRUP",
+      "form": "DROPS",
+      "route": "Oral",
+      "frequency": "Every 6 or 8 hours",
+      "concentration": {
+        "amount": 40.0,
+        "amountUnit": "mg",
+        "volume": 1.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 20.0,
+          "max": 40.0
+        },
+        "allowedIntervals": [
+          6,
+          8
+        ],
+        "defaultInterval": 6,
+        "maxPerDose": 400.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 20.0,
+            "max": 40.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Pocket Book of Hospital Care for Children 2013",
+        "url": "https://iris.who.int/handle/10665/44774",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Concentrated drops — use the dropper provided. Give with food.",
+      "dilution": null
+    },
+    {
+      "id": "keflex_125",
+      "generic": "Cephalexin",
+      "brand": "Keflex",
+      "category": "ANTIBIOTIC",
+      "form": "SUSPENSION",
+      "route": "Oral",
+      "frequency": "Every 6 hours",
+      "concentration": {
+        "amount": 125.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 25.0,
+          "max": 50.0
+        },
+        "allowedIntervals": [
+          6
+        ],
+        "defaultInterval": 6,
+        "maxPerDose": 1000.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 25.0,
+            "max": 50.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Cephalosporin. Give with food if GI upset.",
+      "dilution": null
+    },
+    {
+      "id": "keflex_250",
+      "generic": "Cephalexin",
+      "brand": "Keflex",
+      "category": "ANTIBIOTIC",
+      "form": "SUSPENSION",
+      "route": "Oral",
+      "frequency": "Every 6 hours",
+      "concentration": {
+        "amount": 250.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 25.0,
+          "max": 50.0
+        },
+        "allowedIntervals": [
+          6
+        ],
+        "defaultInterval": 6,
+        "maxPerDose": 1000.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 25.0,
+            "max": 50.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": null,
+      "dilution": null
+    },
+    {
+      "id": "luminal",
+      "generic": "Phenobarbital",
+      "brand": "Luminal",
+      "category": "INJECTION",
+      "form": "AMPOULE",
+      "route": "IV / IM",
+      "frequency": "Once daily",
+      "concentration": {
+        "amount": 200.0,
+        "amountUnit": "mg",
+        "volume": 1.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DOSE",
+        "mgPerKg": {
+          "min": 15.0,
+          "max": 20.0
+        },
+        "allowedIntervals": [
+          24
+        ],
+        "defaultInterval": 24,
+        "maxPerDose": 1000.0
+      },
+      "indications": [
+        {
+          "label": "Loading",
+          "mgPerKg": {
+            "min": 15.0,
+            "max": 20.0
+          },
+          "default": true
+        },
+        {
+          "label": "Maintenance (2.5-5 mg/kg/day)",
+          "mgPerKg": {
+            "min": 2.5,
+            "max": 5.0
+          },
+          "default": false
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Anticonvulsant. May cause respiratory depression, sedation. Monitor levels.",
+      "dilution": "IV: dilute with N.S. Infuse slowly at max 1mg/kg/min."
+    },
+    {
+      "id": "meronem",
+      "generic": "Meropenem",
+      "brand": "MERONEM",
+      "category": "INJECTION",
+      "form": "VIAL",
+      "route": "IV infusion",
+      "frequency": "Every 8 hours",
+      "concentration": {
+        "amount": 500.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "cc"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 30.0,
+          "max": 120.0
+        },
+        "allowedIntervals": [
+          8
+        ],
+        "defaultInterval": 8,
+        "maxPerDose": 2000.0
+      },
+      "indications": [
+        {
+          "label": "Complicated skin (10 mg/kg/dose)",
+          "mgPerKg": {
+            "min": 30.0
+          },
+          "default": true
+        },
+        {
+          "label": "Intra-abdominal (20 mg/kg/dose)",
+          "mgPerKg": {
+            "min": 60.0
+          },
+          "default": false
+        },
+        {
+          "label": "Meningitis (40 mg/kg/dose)",
+          "mgPerKg": {
+            "min": 120.0
+          },
+          "default": false
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Carbapenem — broad spectrum. Reserve for severe infections.",
+      "dilution": "500mg + 5cc N.S. Further dilute and infuse over 15-30 min."
+    },
+    {
+      "id": "midazolam",
+      "generic": "Midazolam",
+      "brand": null,
+      "category": "INJECTION",
+      "form": "AMPOULE",
+      "route": "IV / IM / Intranasal",
+      "frequency": "Once daily",
+      "concentration": {
+        "amount": 15.0,
+        "amountUnit": "mg",
+        "volume": 3.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DOSE",
+        "mgPerKg": {
+          "min": 0.1,
+          "max": 0.2
+        },
+        "allowedIntervals": [
+          24
+        ],
+        "defaultInterval": 24,
+        "maxPerDose": 10.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 0.1,
+            "max": 0.2
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Sedative, anticonvulsant. Monitor respiratory status. Have resuscitation equipment ready.",
+      "dilution": "For infusion: add 1cc (5mg) to 49cc N.S → syringe pump"
+    },
+    {
+      "id": "nystatin",
+      "generic": "Nystatin",
+      "brand": null,
+      "category": "INJECTION",
+      "form": "SUSPENSION",
+      "route": "Oral (swish & swallow)",
+      "frequency": "Every 6 hours",
+      "concentration": {
+        "amount": 100000.0,
+        "amountUnit": "unit",
+        "volume": 1.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": null,
+      "indications": [],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Antifungal — oral thrush. Swish in mouth for 30s then swallow. Do not eat/drink for 30 min after. 1 ml (100 000 units) four times daily.",
+      "dilution": null
+    },
+    {
+      "id": "paracetamol_amp",
+      "generic": "Paracetamol (Acetaminophen)",
+      "brand": null,
+      "category": "INJECTION",
+      "form": "AMPOULE",
+      "route": "IV infusion",
+      "frequency": "Every 6 hours",
+      "concentration": {
+        "amount": 10.0,
+        "amountUnit": "mg",
+        "volume": 1.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 60.0,
+          "max": 75.0
+        },
+        "allowedIntervals": [
+          6
+        ],
+        "defaultInterval": 6,
+        "maxPerDose": 1000.0,
+        "maxPerKgPerDay": 75.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 60.0,
+            "max": 75.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Each 1cc diluted by 10 ml G/W. Infuse over 15 min.",
+      "dilution": "1cc + 10ml G/W, infuse over 15 minutes"
+    },
+    {
+      "id": "paracetamol_vial",
+      "generic": "Paracetamol (Acetaminophen)",
+      "brand": null,
+      "category": "INJECTION",
+      "form": "VIAL",
+      "route": "IV infusion",
+      "frequency": "Every 6 hours",
+      "concentration": {
+        "amount": 500.0,
+        "amountUnit": "mg",
+        "volume": 100.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 60.0,
+          "max": 75.0
+        },
+        "allowedIntervals": [
+          6
+        ],
+        "defaultInterval": 6,
+        "maxPerDose": 1000.0,
+        "maxPerKgPerDay": 75.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 60.0,
+            "max": 75.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Infusion bottle. Ready-to-use solution.",
+      "dilution": "Use as-is or further dilute with N.S"
+    },
+    {
+      "id": "phenytoin",
+      "generic": "Phenytoin",
+      "brand": null,
+      "category": "INJECTION",
+      "form": "AMPOULE",
+      "route": "IV infusion",
+      "frequency": "Once daily",
+      "concentration": {
+        "amount": 250.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DOSE",
+        "mgPerKg": {
+          "min": 15.0,
+          "max": 20.0
+        },
+        "allowedIntervals": [
+          24
+        ],
+        "defaultInterval": 24,
+        "maxPerDose": 1000.0
+      },
+      "indications": [
+        {
+          "label": "Loading",
+          "mgPerKg": {
+            "min": 15.0,
+            "max": 20.0
+          },
+          "default": true
+        },
+        {
+          "label": "Maintenance (2.5-5 mg/kg twice daily, max 300 mg/day)",
+          "mgPerKg": {
+            "min": 2.5,
+            "max": 5.0
+          },
+          "default": false
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Anticonvulsant. IV must be in N.S only (precipitates in G/W). Filter before use. Extravasation causes tissue necrosis.",
+      "dilution": "Dilute in N.S only. Infuse at max 1mg/kg/min. Use in-line filter."
+    },
+    {
+      "id": "ponstan",
+      "generic": "Mefenamic Acid",
+      "brand": "Ponstan",
+      "category": "SYRUP",
+      "form": "SUSPENSION",
+      "route": "Oral",
+      "frequency": "Every 8 hours",
+      "concentration": {
+        "amount": 50.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 19.5
+        },
+        "allowedIntervals": [
+          8
+        ],
+        "defaultInterval": 8,
+        "maxPerKgPerDay": 25.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 19.5
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Pocket Book of Hospital Care for Children 2013",
+        "url": "https://iris.who.int/handle/10665/44774",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "NSAID. Give with food. Not for children under 6 months.",
+      "dilution": null
+    },
+    {
+      "id": "protec",
+      "generic": "Protec (Pantoprazole/PPI)",
+      "brand": "Protec",
+      "category": "INJECTION",
+      "form": "VIAL",
+      "route": "IV infusion",
+      "frequency": "Once daily",
+      "concentration": {
+        "amount": 40.0,
+        "amountUnit": "mg",
+        "volume": 10.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 0.5,
+          "max": 1.0
+        },
+        "allowedIntervals": [
+          24
+        ],
+        "defaultInterval": 24,
+        "maxPerDose": 40.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 0.5,
+            "max": 1.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Proton pump inhibitor — GI bleeding prophylaxis, GERD.",
+      "dilution": "Reconstitute with N.S. Infuse over 15-30 min."
+    },
+    {
+      "id": "suprax",
+      "generic": "Cefixime",
+      "brand": "Suprax",
+      "category": "ANTIBIOTIC",
+      "form": "SUSPENSION",
+      "route": "Oral",
+      "frequency": "Once daily or every 12 hours",
+      "concentration": {
+        "amount": 100.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 8.0
+        },
+        "allowedIntervals": [
+          24,
+          12
+        ],
+        "defaultInterval": 24,
+        "maxPerDose": 400.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 8.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "FDA prescribing information via DailyMed",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Third-generation cephalosporin. Once-daily dosing.",
+      "dilution": null
+    },
+    {
+      "id": "vancomycin",
+      "generic": "Vancomycin",
+      "brand": null,
+      "category": "INJECTION",
+      "form": "VIAL",
+      "route": "IV infusion",
+      "frequency": "Every 8 hours",
+      "concentration": {
+        "amount": 500.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "cc"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 40.0,
+          "max": 60.0
+        },
+        "allowedIntervals": [
+          8
+        ],
+        "defaultInterval": 8,
+        "maxPerDose": 1000.0,
+        "maxPerDay": 2000.0,
+        "maxPerKgPerDay": 60.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 40.0,
+            "max": 60.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Model Formulary for Children 2010",
+        "url": "https://iris.who.int/handle/10665/44309",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Monitor trough levels. Red Man Syndrome if infused too fast. Must be slow infusion over 60 min.",
+      "dilution": "500mg + 5cc N.S. Further dilute in D5W or N.S. Infuse over ≥60 min."
+    },
+    {
+      "id": "zinc_20",
+      "generic": "Zinc Sulfate",
+      "brand": null,
+      "category": "SYRUP",
+      "form": "SYRUP",
+      "route": "Oral",
+      "frequency": "Once daily",
+      "concentration": {
+        "amount": 20.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 1.0,
+          "max": 2.0
+        },
+        "allowedIntervals": [
+          24
+        ],
+        "defaultInterval": 24
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 1.0,
+            "max": 2.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Pocket Book of Hospital Care for Children 2013",
+        "url": "https://iris.who.int/handle/10665/44774",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": null,
+      "dilution": null
+    },
+    {
+      "id": "zofran",
+      "generic": "Ondansetron",
+      "brand": "Zofran",
+      "category": "SYRUP",
+      "form": "SYRUP",
+      "route": "Oral",
+      "frequency": "Every 8 hours",
+      "concentration": {
+        "amount": 4.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DOSE",
+        "mgPerKg": {
+          "min": 0.1,
+          "max": 0.15
+        },
+        "allowedIntervals": [
+          8
+        ],
+        "defaultInterval": 8,
+        "maxPerDose": 8.0
+      },
+      "indications": [
+        {
+          "label": "Standard",
+          "mgPerKg": {
+            "min": 0.1,
+            "max": 0.15
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "WHO Pocket Book of Hospital Care for Children 2013",
+        "url": "https://iris.who.int/handle/10665/44774",
+        "reviewed": "2026-12-12",
+        "reviewer": "medic"
+      },
+      "notes": "Antiemetic. Use sparingly — may cause headache, constipation.",
+      "dilution": null
+    }
+  ]
+}
