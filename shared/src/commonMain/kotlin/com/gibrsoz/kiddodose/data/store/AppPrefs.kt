@@ -6,8 +6,12 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import com.gibrsoz.kiddodose.data.DatasetDiskStore
+import com.gibrsoz.kiddodose.data.StoredDataset
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.serializer
@@ -19,7 +23,7 @@ const val DATASTORE_FILE_NAME = "kiddodose.preferences_pb"
 expect fun createDataStore(): DataStore<Preferences>
 
 /** Read/write access to the app's persisted preferences, keyed by DataStore. */
-class AppPrefs(private val dataStore: DataStore<Preferences>) {
+class AppPrefs(private val dataStore: DataStore<Preferences>) : DatasetDiskStore {
 
     val weightKg: Flow<Float> = dataStore.data.map { it[Keys.WEIGHT_KG] ?: 10.0f }
     val useAgeBased: Flow<Boolean> = dataStore.data.map { it[Keys.USE_AGE_BASED] ?: false }
@@ -47,6 +51,38 @@ class AppPrefs(private val dataStore: DataStore<Preferences>) {
         prefs[Keys.FAVORITES] = next.encodeStringSet()
     }
 
+    // Phase 4: cached remote dataset (offline-first fallback chain: cached -> bundled).
+    override suspend fun readCached(): StoredDataset? {
+        val prefs = dataStore.data.first()
+        val json = prefs[Keys.DATASET_JSON] ?: return null
+        val version = prefs[Keys.DATASET_VERSION] ?: return null
+        if (json.isBlank() || version.isBlank()) return null
+        return StoredDataset(
+            json = json,
+            version = version,
+            updatedAtMs = prefs[Keys.DATASET_UPDATED_AT] ?: 0L,
+            changelog = prefs[Keys.DATASET_CHANGELOG] ?: ""
+        )
+    }
+
+    override suspend fun writeCached(json: String, version: String, updatedAtMs: Long, changelog: String) {
+        dataStore.edit { prefs ->
+            prefs[Keys.DATASET_JSON] = json
+            prefs[Keys.DATASET_VERSION] = version
+            prefs[Keys.DATASET_UPDATED_AT] = updatedAtMs
+            prefs[Keys.DATASET_CHANGELOG] = changelog
+        }
+    }
+
+    override suspend fun clearCached() {
+        dataStore.edit { prefs ->
+            prefs.remove(Keys.DATASET_JSON)
+            prefs.remove(Keys.DATASET_VERSION)
+            prefs.remove(Keys.DATASET_UPDATED_AT)
+            prefs.remove(Keys.DATASET_CHANGELOG)
+        }
+    }
+
     private object Keys {
         val WEIGHT_KG = floatPreferencesKey("weight_kg")
         val USE_AGE_BASED = booleanPreferencesKey("use_age_based")
@@ -55,6 +91,10 @@ class AppPrefs(private val dataStore: DataStore<Preferences>) {
         val FAVORITES = stringPreferencesKey("favorites")
         val QUICK_WEIGHTS = stringPreferencesKey("quick_weights")
         val NOTIFICATIONS = booleanPreferencesKey("notifications_enabled")
+        val DATASET_JSON = stringPreferencesKey("dataset_json")
+        val DATASET_VERSION = stringPreferencesKey("dataset_version")
+        val DATASET_UPDATED_AT = longPreferencesKey("dataset_updated_at")
+        val DATASET_CHANGELOG = stringPreferencesKey("dataset_changelog")
     }
 
     private companion object {

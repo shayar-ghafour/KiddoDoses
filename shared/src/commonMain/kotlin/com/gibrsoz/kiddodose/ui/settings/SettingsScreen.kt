@@ -20,20 +20,27 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
+import com.gibrsoz.kiddodose.data.UpdateOutcome
+import com.gibrsoz.kiddodose.data.UpdateStatus
+import com.gibrsoz.kiddodose.data.platformNowMillis
+import com.gibrsoz.kiddodose.data.relativeTimeLabel
 import com.gibrsoz.kiddodose.viewmodel.SettingsViewModel
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -45,6 +52,8 @@ fun SettingsScreen(
     val settingsViewModel: SettingsViewModel = koinViewModel()
     val themeMode by settingsViewModel.themeMode.collectAsState()
     val notificationsEnabled by settingsViewModel.notificationsEnabled.collectAsState()
+    val datasetInfo by settingsViewModel.datasetInfo.collectAsState()
+    val updateStatus by settingsViewModel.updateStatus.collectAsState()
 
     Scaffold(
         topBar = {
@@ -114,6 +123,10 @@ fun SettingsScreen(
 
             HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
 
+            DatasetSection(settingsViewModel = settingsViewModel)
+
+            HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
+
             SectionLabel("About")
             Text("KiddoDose v1.0.2", style = MaterialTheme.typography.bodyLarge)
             Text(
@@ -146,7 +159,7 @@ fun SettingsScreen(
             SectionLabel("Open Source Licenses")
             Text(
                 text = "Built with Kotlin, Compose Multiplatform, Material 3, Koin, " +
-                    "JetBrains Navigation3, and DataStore.",
+                    "JetBrains Navigation3, DataStore, and Ktor.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -158,6 +171,70 @@ fun SettingsScreen(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+        }
+    }
+}
+
+@Composable
+private fun DatasetSection(settingsViewModel: SettingsViewModel) {
+    val info by settingsViewModel.datasetInfo.collectAsState()
+    val status by settingsViewModel.updateStatus.collectAsState()
+    val nowMs = remember { platformNowMillis() }
+
+    SectionLabel("Dataset")
+    val current = info
+    if (current == null) {
+        Text(
+            text = "Loading dataset…",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    } else {
+        val age = if (current.updatedAtMs == null) "bundled"
+        else "updated ${relativeTimeLabel(nowMs, current.updatedAtMs)}"
+        Text(
+            text = "Dataset v${current.version} · ${current.drugCount} drugs · $age",
+            style = MaterialTheme.typography.bodyLarge
+        )
+        if (current.changelog.isNotBlank()) {
+            Text(
+                text = current.changelog,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+    when (val s = status) {
+        UpdateStatus.Idle -> Unit
+        UpdateStatus.Checking -> Text(
+            text = "Checking for updates…",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        is UpdateStatus.Finished -> Text(
+            text = when (val o = s.outcome) {
+                UpdateOutcome.NotConfigured -> "Remote updates are not configured yet."
+                UpdateOutcome.UpToDate -> "Up to date."
+                is UpdateOutcome.Updated -> "Updated to v${o.version} · ${o.drugCount} drugs."
+                is UpdateOutcome.Ignored -> "Update ignored: ${o.reason}"
+                is UpdateOutcome.Rejected -> "Update rejected: ${o.reason}"
+            },
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        OutlinedButton(onClick = { settingsViewModel.checkForUpdates() }) {
+            Text("Check for updates")
+        }
+        TextButton(
+            onClick = { settingsViewModel.revertToBundled() },
+            enabled = info?.isCached == true
+        ) {
+            Text("Revert to bundled")
         }
     }
 }

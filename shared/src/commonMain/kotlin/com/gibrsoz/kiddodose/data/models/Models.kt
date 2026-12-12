@@ -25,6 +25,19 @@ enum class DosingType(val label: String) {
     FIXED("Fixed dose")
 }
 
+/** Whether the mg/kg figure is a daily total or a per-administration dose. */
+enum class DosingBasis {
+    PER_DAY,
+    PER_DOSE
+}
+
+/** Which maximum bound fired during calculation, if any. */
+enum class CappedBy {
+    PER_DOSE,
+    PER_DAY,
+    PER_KG_PER_DAY
+}
+
 /** A single drug entry */
 data class Drug(
     val id: String,
@@ -35,6 +48,7 @@ data class Drug(
     val concentrations: List<Concentration>,
     val dosingType: DosingType,
     val weightDose: WeightDose? = null,
+    /** Legacy per-dose cap alias, kept for display compat. New code uses [maxPerDose]. */
     val maxDoseMg: Double? = null,
     /** If true, maxDoseMg is per kg per day. If false, it's per dose. */
     val maxDosePerDay: Boolean = false,
@@ -42,7 +56,18 @@ data class Drug(
     val route: String = "Oral",
     val frequency: String,
     val notes: String? = null,
-    val dilutionInstructions: String? = null
+    val dilutionInstructions: String? = null,
+    /** V2 engine fields below. Defaults keep test/local constructions compiling. */
+    val basis: DosingBasis = DosingBasis.PER_DOSE,
+    val allowedIntervals: List<Int> = listOf(24),
+    val defaultInterval: Int = 24,
+    val maxPerDose: Double? = null,
+    val maxPerDay: Double? = null,
+    val maxPerKgPerDay: Double? = null,
+    /** Labelled slider stops (indication variants). Empty = single standard range. */
+    val indications: List<DoseIndication> = emptyList(),
+    val sourceTitle: String? = null,
+    val sourceUrl: String? = null
 ) {
     /** Display name — brand name if available, otherwise generic */
     val displayName: String get() = brandName ?: genericName
@@ -64,9 +89,18 @@ data class Concentration(
     val amount: Double,
     val unit: String,        // "mg", "g", "unit"
     val volume: Double,
-    val volumeUnit: String   // "ml", "cc", "bottle"
+    val volumeUnit: String   // "ml", "cc"
 ) {
-    val mgPerMl: Double get() = if (volume > 0) amount / volume else 0.0
+    /** Unit-aware mg/ml. "g" converts x1000; "unit" passes through (volume carries meaning). */
+    val mgPerMl: Double get() = if (volume <= 0.0) {
+        0.0
+    } else {
+        when (unit) {
+            "g" -> amount * 1000.0 / volume
+            "mg", "unit" -> amount / volume
+            else -> amount / volume
+        }
+    }
     val display: String get() = "${formatNumber(amount)}${unit}/${formatNumber(volume)}${volumeUnit}"
 
     private fun formatNumber(n: Double): String {
@@ -74,37 +108,54 @@ data class Concentration(
     }
 }
 
-/** Weight-based dosing range in mg/kg */
+/** Weight-based dosing range in mg/kg (basis is carried by [Drug.basis]). */
 data class WeightDose(
     val minMgPerKg: Double,
     val maxMgPerKg: Double? = null  // null = single value
 ) {
-    val display: String get() {
-        val mid = if (maxMgPerKg != null) "$minMgPerKg-$maxMgPerKg" else "$minMgPerKg"
-        return "$mid mg/kg"
-    }
     val average: Double get() = maxMgPerKg?.let { (minMgPerKg + it) / 2.0 } ?: minMgPerKg
 }
 
-/** Age-based dosing entry */
+/**
+ * Age-based dosing entry, half-open interval [fromMonths, toMonths).
+ * `toMonths == null` means no upper bound. Contiguity (next.from == prev.to) makes
+ * overlap and gaps structurally impossible; enforced by tools/validate_drugs.py.
+ */
 data class AgeDose(
     val label: String,
-    val minMonths: Int,
-    val maxMonths: Int,
+    val fromMonths: Int,
+    val toMonths: Int? = null,
     val doseMl: Double       // volume to administer in ml/cc
 )
 
-/** Result of a dose calculation */
+/** A labelled slider stop: an indication variant with its own mg/kg figure. */
+data class DoseIndication(
+    val label: String,
+    val minMgPerKg: Double,
+    val maxMgPerKg: Double? = null,
+    val default: Boolean = false
+)
+
+/** Result of a dose calculation (v2 engine). */
 data class DoseResult(
-    val totalMg: Double? = null,
+    val basis: DosingBasis? = null,
+    val mgPerDose: Double? = null,
+    val mgPerDay: Double? = null,
+    val dosesPerDay: Double? = null,
     val volumeMl: Double = 0.0,
-    val dosingLabel: String? = null,
-    val maxDoseApplied: Boolean = false,
-    val ageBased: Boolean = false
+    val cappedBy: CappedBy? = null,
+    val ageBased: Boolean = false,
+    val dosingLabel: String? = null
 ) {
     companion object {
         val EMPTY = DoseResult()
     }
+
+    /** Legacy alias: the old `totalMg` was the per-administration figure. */
+    val totalMg: Double? get() = mgPerDose
+
+    /** Legacy alias: any cap firing counts as "max dose applied". */
+    val maxDoseApplied: Boolean get() = cappedBy != null
 }
 
 /** A section of drugs in the list (for categorization) */
