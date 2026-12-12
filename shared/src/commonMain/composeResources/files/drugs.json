@@ -2602,6 +2602,7 @@
           "max": 0.15
         },
         "allowedIntervals": [
+          6,
           8
         ],
         "defaultInterval": 8,

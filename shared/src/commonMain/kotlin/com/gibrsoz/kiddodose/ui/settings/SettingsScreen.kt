@@ -24,7 +24,6 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -51,7 +50,6 @@ fun SettingsScreen(
 ) {
     val settingsViewModel: SettingsViewModel = koinViewModel()
     val themeMode by settingsViewModel.themeMode.collectAsState()
-    val notificationsEnabled by settingsViewModel.notificationsEnabled.collectAsState()
     val datasetInfo by settingsViewModel.datasetInfo.collectAsState()
     val updateStatus by settingsViewModel.updateStatus.collectAsState()
 
@@ -102,25 +100,6 @@ fun SettingsScreen(
                 }
             }
 
-            SectionLabel("Notifications")
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(Modifier.weight(1f)) {
-                    Text("Notifications", style = MaterialTheme.typography.bodyLarge)
-                    Text(
-                        text = "App update alerts",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-                Switch(
-                    checked = notificationsEnabled,
-                    onCheckedChange = settingsViewModel::setNotificationsEnabled
-                )
-            }
-
             HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
 
             DatasetSection(settingsViewModel = settingsViewModel)
@@ -128,7 +107,7 @@ fun SettingsScreen(
             HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp))
 
             SectionLabel("About")
-            Text("KiddoDose v1.0.2", style = MaterialTheme.typography.bodyLarge)
+            Text("KiddoDose v1.1.0", style = MaterialTheme.typography.bodyLarge)
             Text(
                 text = "A fast pediatric dosing reference for doctors, residents " +
                     "and nurses working on the ward.",

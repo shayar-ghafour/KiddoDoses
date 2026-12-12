@@ -21,9 +21,6 @@ class SettingsViewModel(
     private val _themeMode = MutableStateFlow("system")
     val themeMode: StateFlow<String> = _themeMode.asStateFlow()
 
-    private val _notificationsEnabled = MutableStateFlow(true)
-    val notificationsEnabled: StateFlow<Boolean> = _notificationsEnabled.asStateFlow()
-
     /** Versioned dataset display (§7.3): version, drug count, age, changelog. */
     val datasetInfo: StateFlow<DatasetInfo?> = updater.info
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
@@ -34,19 +31,11 @@ class SettingsViewModel(
 
     init {
         viewModelScope.launch { appPrefs.themeMode.collect { _themeMode.value = it } }
-        viewModelScope.launch {
-            appPrefs.notificationsEnabled.collect { _notificationsEnabled.value = it }
-        }
     }
 
     fun setThemeMode(mode: String) {
         _themeMode.value = mode
         viewModelScope.launch { appPrefs.setThemeMode(mode) }
-    }
-
-    fun setNotificationsEnabled(enabled: Boolean) {
-        _notificationsEnabled.value = enabled
-        viewModelScope.launch { appPrefs.setNotificationsEnabled(enabled) }
     }
 
     fun checkForUpdates() {

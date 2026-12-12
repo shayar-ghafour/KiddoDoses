@@ -2,7 +2,6 @@ package com.gibrsoz.kiddodose.data.store
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
@@ -30,13 +29,9 @@ class AppPrefs(private val dataStore: DataStore<Preferences>) : DatasetDiskStore
         dataStore.data.map { it[Keys.FAVORITES]?.decodeStringSet() ?: emptySet() }
     val quickWeights: Flow<List<Float>> =
         dataStore.data.map { it[Keys.QUICK_WEIGHTS]?.decodeFloatList() ?: emptyList() }
-    val notificationsEnabled: Flow<Boolean> =
-        dataStore.data.map { it[Keys.NOTIFICATIONS] ?: true }
 
     suspend fun setWeightKg(value: Float) = dataStore.edit { it[Keys.WEIGHT_KG] = value }
     suspend fun setThemeMode(value: String) = dataStore.edit { it[Keys.THEME_MODE] = value }
-    suspend fun setNotificationsEnabled(value: Boolean) =
-        dataStore.edit { it[Keys.NOTIFICATIONS] = value }
     suspend fun setQuickWeights(value: List<Float>) =
         dataStore.edit { it[Keys.QUICK_WEIGHTS] = value.encodeFloatList() }
 
@@ -83,7 +78,6 @@ class AppPrefs(private val dataStore: DataStore<Preferences>) : DatasetDiskStore
         val THEME_MODE = stringPreferencesKey("theme_mode")
         val FAVORITES = stringPreferencesKey("favorites")
         val QUICK_WEIGHTS = stringPreferencesKey("quick_weights")
-        val NOTIFICATIONS = booleanPreferencesKey("notifications_enabled")
         val DATASET_JSON = stringPreferencesKey("dataset_json")
         val DATASET_VERSION = stringPreferencesKey("dataset_version")
         val DATASET_UPDATED_AT = longPreferencesKey("dataset_updated_at")
