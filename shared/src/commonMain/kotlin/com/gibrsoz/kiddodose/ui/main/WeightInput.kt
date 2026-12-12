@@ -40,14 +40,16 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.gibrsoz.kiddodose.viewmodel.WeightViewModel
 import kotlin.math.abs
+import kotlin.math.roundToInt
 
 private val MIN_WEIGHT = 1.0
 private val MAX_WEIGHT = 50.0
+private const val SLIDER_STEPS = 48 // 1..50 kg in 1 kg steps: 50 values -> 48 interior steps.
 
 /**
  * Simplified weight entry: one card, one clear answer.
  *
- * - Direct type-in + two big steppers (+/− 0.5 kg) + one slider.
+ * - Direct type-in + two big steppers (+/− 0.5 kg) + one slider (1 kg steps).
  */
 @Composable
 fun WeightInput(
@@ -81,7 +83,7 @@ fun WeightInput(
                 StepperButton(
                     onClick = { weightViewModel.adjust(-0.5) }
                 ) {
-                    Icon(Icons.Filled.Remove, contentDescription = "Decrease weight")
+                    Icon(Icons.Filled.Remove, contentDescription = "Decrease weight by 0.5 kg")
                 }
 
                 WeightField(
@@ -93,14 +95,21 @@ fun WeightInput(
                 StepperButton(
                     onClick = { weightViewModel.adjust(0.5) }
                 ) {
-                    Icon(Icons.Filled.Add, contentDescription = "Increase weight")
+                    Icon(Icons.Filled.Add, contentDescription = "Increase weight by 0.5 kg")
                 }
             }
 
+            Text(
+                text = "− / + adjust by 0.5 kg • slider moves by 1 kg",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
             Slider(
                 value = weight.toFloat().coerceIn(MIN_WEIGHT.toFloat(), MAX_WEIGHT.toFloat()),
-                onValueChange = { weightViewModel.setWeight(it.toDouble()) },
-                valueRange = MIN_WEIGHT.toFloat()..MAX_WEIGHT.toFloat()
+                onValueChange = { weightViewModel.setWeight(it.toDouble().roundToInt().toDouble()) },
+                valueRange = MIN_WEIGHT.toFloat()..MAX_WEIGHT.toFloat(),
+                steps = SLIDER_STEPS
             )
 
             if (quickWeights.isNotEmpty()) {
