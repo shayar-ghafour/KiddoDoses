@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "datasetVersion": "2026.12.13",
-  "generated": "2026-12-13",
+  "datasetVersion": "2026.12.16",
+  "generated": "2026-12-12",
   "drugs": [
     {
       "id": "acyclovir",
@@ -27,7 +27,8 @@
           8
         ],
         "defaultInterval": 8,
-        "maxPerDose": 1500.0
+        "maxPerDose": 1500.0,
+        "maxPerDay": 3000.0
       },
       "indications": [
         {
@@ -81,7 +82,8 @@
         ],
         "defaultInterval": 6,
         "maxPerDose": 1000.0,
-        "maxPerKgPerDay": 60.0
+        "maxPerKgPerDay": 60.0,
+        "maxPerDay": 4000.0
       },
       "indications": [
         {
@@ -128,7 +130,8 @@
         ],
         "defaultInterval": 6,
         "maxPerDose": 1000.0,
-        "maxPerKgPerDay": 60.0
+        "maxPerKgPerDay": 60.0,
+        "maxPerDay": 4000.0
       },
       "indications": [
         {
@@ -268,7 +271,8 @@
           24
         ],
         "defaultInterval": 8,
-        "maxPerDose": 1500.0
+        "maxPerDose": 1500.0,
+        "maxPerDay": 1500.0
       },
       "indications": [
         {
@@ -314,7 +318,8 @@
           24
         ],
         "defaultInterval": 8,
-        "maxPerDose": 1500.0
+        "maxPerDose": 1500.0,
+        "maxPerDay": 1500.0
       },
       "indications": [
         {
@@ -356,6 +361,7 @@
           "max": 6.0
         },
         "allowedIntervals": [
+          6,
           24
         ],
         "defaultInterval": 24,
@@ -411,7 +417,8 @@
           8
         ],
         "defaultInterval": 8,
-        "maxPerDose": 1000.0
+        "maxPerDose": 1000.0,
+        "maxPerDay": 12000.0
       },
       "indications": [
         {
@@ -457,7 +464,8 @@
           12
         ],
         "defaultInterval": 8,
-        "maxPerDose": 500.0
+        "maxPerDose": 500.0,
+        "maxPerDay": 4000.0
       },
       "indications": [
         {
@@ -519,7 +527,8 @@
           12
         ],
         "defaultInterval": 8,
-        "maxPerDose": 1000.0
+        "maxPerDose": 1000.0,
+        "maxPerDay": 4000.0
       },
       "indications": [
         {
@@ -580,7 +589,8 @@
           8
         ],
         "defaultInterval": 8,
-        "maxPerDose": 1000.0
+        "maxPerDose": 1000.0,
+        "maxPerDay": 12000.0
       },
       "indications": [
         {
@@ -622,10 +632,12 @@
           "max": 200.0
         },
         "allowedIntervals": [
-          6
+          6,
+          8
         ],
         "defaultInterval": 6,
-        "maxPerDose": 2000.0
+        "maxPerDose": 2000.0,
+        "maxPerDay": 12000.0
       },
       "indications": [
         {
@@ -677,7 +689,8 @@
           6
         ],
         "defaultInterval": 6,
-        "maxPerDose": 500.0
+        "maxPerDose": 500.0,
+        "maxPerDay": 2000.0
       },
       "indications": [
         {
@@ -722,7 +735,8 @@
           6
         ],
         "defaultInterval": 6,
-        "maxPerDose": 1000.0
+        "maxPerDose": 1000.0,
+        "maxPerDay": 2000.0
       },
       "indications": [
         {
@@ -766,7 +780,8 @@
           24
         ],
         "defaultInterval": 24,
-        "maxPerDose": 0.5
+        "maxPerDose": 0.5,
+        "maxPerDay": 1.0
       },
       "indications": [
         {
@@ -803,7 +818,8 @@
       "dosing": {
         "basis": "PER_DAY",
         "mgPerKg": {
-          "min": 10.0
+          "min": 5.0,
+          "max": 12.0
         },
         "allowedIntervals": [
           24
@@ -813,11 +829,25 @@
       },
       "indications": [
         {
-          "label": "Standard",
+          "label": "Standard Day 1 (10 mg/kg)",
           "mgPerKg": {
             "min": 10.0
           },
           "default": true
+        },
+        {
+          "label": "Days 2–5 (5 mg/kg/day)",
+          "mgPerKg": {
+            "min": 5.0
+          },
+          "default": false
+        },
+        {
+          "label": "Pharyngitis (12 mg/kg/day x5d)",
+          "mgPerKg": {
+            "min": 12.0
+          },
+          "default": false
         }
       ],
       "source": {
@@ -846,7 +876,8 @@
       "dosing": {
         "basis": "PER_DAY",
         "mgPerKg": {
-          "min": 10.0
+          "min": 5.0,
+          "max": 12.0
         },
         "allowedIntervals": [
           24
@@ -856,11 +887,25 @@
       },
       "indications": [
         {
-          "label": "Standard",
+          "label": "Standard Day 1 (10 mg/kg)",
           "mgPerKg": {
             "min": 10.0
           },
           "default": true
+        },
+        {
+          "label": "Days 2–5 (5 mg/kg/day)",
+          "mgPerKg": {
+            "min": 5.0
+          },
+          "default": false
+        },
+        {
+          "label": "Pharyngitis (12 mg/kg/day x5d)",
+          "mgPerKg": {
+            "min": 12.0
+          },
+          "default": false
         }
       ],
       "source": {
@@ -895,24 +940,41 @@
           12
         ],
         "defaultInterval": 12,
-        "maxPerDose": 960.0
+        "maxPerDose": 960.0,
+        "maxPerDay": 1920.0
       },
       "indications": [
         {
-          "label": "Standard",
+          "label": "Standard UTI/mild (8 mg TMP/kg/day)",
           "mgPerKg": {
             "min": 8.0
           },
           "default": true
+        },
+        {
+          "label": "Serious/PCP (15–20 mg TMP/kg/day — specialist)",
+          "mgPerKg": {
+            "min": 15.0,
+            "max": 20.0
+          },
+          "default": false
+        },
+        {
+          "label": "Otitis media (6–10 mg TMP/kg/day)",
+          "mgPerKg": {
+            "min": 6.0,
+            "max": 10.0
+          },
+          "default": false
         }
       ],
       "source": {
-        "title": "WHO Model Formulary for Children 2010",
-        "url": "https://iris.who.int/handle/10665/44309",
+        "title": "Medscape Drug Reference (Bactrim/TMP-SMX)",
+        "url": "https://reference.medscape.com/drug/bactrim-trimethoprim-sulfamethoxazole-342543",
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "Based on trimethoprim component. Ensure adequate hydration.",
+      "notes": "TMP component. Standard 8 mg TMP/kg/day divided q12h (UTI/mild). Serious/PCP 15–20 mg/kg/day divided q6–8h. OM 6–10 mg/kg/day. Contra <2 mo (kernicterus). Give with full glass water. Blood/skin/renal warnings.",
       "dilution": null
     },
     {
@@ -1029,7 +1091,8 @@
           12
         ],
         "defaultInterval": 12,
-        "maxPerDose": 400.0
+        "maxPerDose": 400.0,
+        "maxPerDay": 800.0
       },
       "indications": [
         {
@@ -1073,7 +1136,8 @@
           8
         ],
         "defaultInterval": 8,
-        "maxPerDose": 2000.0
+        "maxPerDose": 2000.0,
+        "maxPerDay": 6000.0
       },
       "indications": [
         {
@@ -1119,7 +1183,8 @@
           12
         ],
         "defaultInterval": 24,
-        "maxPerDose": 4000.0
+        "maxPerDose": 4000.0,
+        "maxPerDay": 4000.0
       },
       "indications": [
         {
@@ -1179,7 +1244,8 @@
           8
         ],
         "defaultInterval": 6,
-        "maxPerDose": 2000.0
+        "maxPerDose": 2000.0,
+        "maxPerDay": 12000.0
       },
       "indications": [
         {
@@ -1231,7 +1297,8 @@
           12
         ],
         "defaultInterval": 12,
-        "maxPerDose": 1500.0
+        "maxPerDose": 1500.0,
+        "maxPerDay": 4000.0
       },
       "indications": [
         {
@@ -1290,7 +1357,8 @@
           12
         ],
         "defaultInterval": 12,
-        "maxPerDose": 1500.0
+        "maxPerDose": 1500.0,
+        "maxPerDay": 4000.0
       },
       "indications": [
         {
@@ -1354,12 +1422,19 @@
       },
       "indications": [
         {
-          "label": "Standard",
+          "label": "Standard (0.6–1.2 mg/kg/day)",
           "mgPerKg": {
             "min": 0.6,
             "max": 1.2
           },
           "default": true
+        },
+        {
+          "label": "Croup single (0.6 mg/kg once, max 10–16 mg)",
+          "mgPerKg": {
+            "min": 0.6
+          },
+          "default": false
         }
       ],
       "source": {
@@ -1388,7 +1463,8 @@
       "dosing": {
         "basis": "PER_DAY",
         "mgPerKg": {
-          "min": 50.0
+          "min": 30.0,
+          "max": 50.0
         },
         "allowedIntervals": [
           6
@@ -1398,20 +1474,29 @@
       },
       "indications": [
         {
-          "label": "Standard",
+          "label": "Standard (30–50 mg/kg/day)",
           "mgPerKg": {
-            "min": 50.0
+            "min": 30.0,
+            "max": 50.0
           },
           "default": true
+        },
+        {
+          "label": "Severe (60–100 mg/kg/day — specialist)",
+          "mgPerKg": {
+            "min": 60.0,
+            "max": 100.0
+          },
+          "default": false
         }
       ],
       "source": {
-        "title": "WHO Model Formulary for Children 2010",
-        "url": "https://iris.who.int/handle/10665/44309",
+        "title": "Medscape Drug Reference (Erythromycin)",
+        "url": "https://reference.medscape.com/drug/ees-eryped-erythromycin-342523",
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "Take on empty stomach. Macrolide — may cause GI upset.",
+      "notes": "Macrolide. Mild-moderate 30–50 mg/kg/day divided q6–12h; severe 60–100 mg/kg/day. Max 4 g/day. Avoid <1 mo if possible (IHPS). Base on empty stomach, ethylsuccinate with food.",
       "dilution": null
     },
     {
@@ -1431,7 +1516,8 @@
       "dosing": {
         "basis": "PER_DAY",
         "mgPerKg": {
-          "min": 50.0
+          "min": 30.0,
+          "max": 50.0
         },
         "allowedIntervals": [
           6
@@ -1441,11 +1527,20 @@
       },
       "indications": [
         {
-          "label": "Standard",
+          "label": "Standard (30–50 mg/kg/day)",
           "mgPerKg": {
-            "min": 50.0
+            "min": 30.0,
+            "max": 50.0
           },
           "default": true
+        },
+        {
+          "label": "Severe (60–100 mg/kg/day — specialist)",
+          "mgPerKg": {
+            "min": 60.0,
+            "max": 100.0
+          },
+          "default": false
         }
       ],
       "source": {
@@ -1454,7 +1549,7 @@
         "reviewed": "2026-12-12",
         "reviewer": "medic"
       },
-      "notes": "Take on empty stomach. Macrolide — may cause GI upset. Stronger concentration.",
+      "notes": "Macrolide. Mild-moderate 30–50 mg/kg/day divided q6–12h; severe 60–100 mg/kg/day. Max 4 g/day. Avoid <1 mo if possible (IHPS). Base on empty stomach, ethylsuccinate with food.",
       "dilution": null
     },
     {
@@ -1482,7 +1577,8 @@
           8
         ],
         "defaultInterval": 8,
-        "maxPerDose": 500.0
+        "maxPerDose": 500.0,
+        "maxPerDay": 4000.0
       },
       "indications": [
         {
@@ -1528,7 +1624,8 @@
           8
         ],
         "defaultInterval": 8,
-        "maxPerDose": 500.0
+        "maxPerDose": 500.0,
+        "maxPerDay": 4000.0
       },
       "indications": [
         {
@@ -1574,7 +1671,8 @@
           8
         ],
         "defaultInterval": 8,
-        "maxPerDose": 500.0
+        "maxPerDose": 500.0,
+        "maxPerDay": 4000.0
       },
       "indications": [
         {
@@ -1620,7 +1718,8 @@
           24
         ],
         "defaultInterval": 8,
-        "maxPerDose": 240.0
+        "maxPerDose": 240.0,
+        "maxPerDay": 560.0
       },
       "indications": [
         {
@@ -1669,12 +1768,20 @@
       },
       "indications": [
         {
-          "label": "Standard",
+          "label": "Standard (4–8 mg/kg/day ÷q6h)",
           "mgPerKg": {
             "min": 4.0,
             "max": 8.0
           },
           "default": true
+        },
+        {
+          "label": "Stress bolus by age (25 mg <3y / 50 mg 3–10y / 100 mg >10y, then q6h)",
+          "mgPerKg": {
+            "min": 4.0,
+            "max": 8.0
+          },
+          "default": false
         }
       ],
       "source": {
@@ -1711,7 +1818,8 @@
           8
         ],
         "defaultInterval": 6,
-        "maxPerDose": 400.0
+        "maxPerDose": 400.0,
+        "maxPerDay": 1200.0
       },
       "indications": [
         {
@@ -1757,7 +1865,8 @@
           8
         ],
         "defaultInterval": 6,
-        "maxPerDose": 400.0
+        "maxPerDose": 400.0,
+        "maxPerDay": 1200.0
       },
       "indications": [
         {
@@ -1804,7 +1913,8 @@
           12
         ],
         "defaultInterval": 6,
-        "maxPerDose": 1000.0
+        "maxPerDose": 1000.0,
+        "maxPerDay": 4000.0
       },
       "indications": [
         {
@@ -1851,7 +1961,8 @@
           12
         ],
         "defaultInterval": 6,
-        "maxPerDose": 1000.0
+        "maxPerDose": 1000.0,
+        "maxPerDay": 4000.0
       },
       "indications": [
         {
@@ -1949,7 +2060,8 @@
           8
         ],
         "defaultInterval": 8,
-        "maxPerDose": 2000.0
+        "maxPerDose": 2000.0,
+        "maxPerDay": 6000.0
       },
       "indications": [
         {
@@ -2078,7 +2190,8 @@
         ],
         "defaultInterval": 6,
         "maxPerDose": 1000.0,
-        "maxPerKgPerDay": 75.0
+        "maxPerKgPerDay": 75.0,
+        "maxPerDay": 4000.0
       },
       "indications": [
         {
@@ -2124,7 +2237,8 @@
         ],
         "defaultInterval": 6,
         "maxPerDose": 1000.0,
-        "maxPerKgPerDay": 75.0
+        "maxPerKgPerDay": 75.0,
+        "maxPerDay": 4000.0
       },
       "indications": [
         {
@@ -2166,6 +2280,7 @@
           "max": 20.0
         },
         "allowedIntervals": [
+          12,
           24
         ],
         "defaultInterval": 24,
@@ -2215,19 +2330,22 @@
       "dosing": {
         "basis": "PER_DAY",
         "mgPerKg": {
-          "min": 19.5
+          "min": 19.5,
+          "max": 25.0
         },
         "allowedIntervals": [
           8
         ],
         "defaultInterval": 8,
-        "maxPerKgPerDay": 25.0
+        "maxPerKgPerDay": 25.0,
+        "maxPerDose": 250.0
       },
       "indications": [
         {
-          "label": "Standard",
+          "label": "Standard (19.5–25 mg/kg/day ÷q8h, ≤7 days)",
           "mgPerKg": {
-            "min": 19.5
+            "min": 19.5,
+            "max": 25.0
           },
           "default": true
         }
@@ -2265,7 +2383,8 @@
           24
         ],
         "defaultInterval": 24,
-        "maxPerDose": 40.0
+        "maxPerDose": 40.0,
+        "maxPerDay": 40.0
       },
       "indications": [
         {
@@ -2310,7 +2429,8 @@
           12
         ],
         "defaultInterval": 24,
-        "maxPerDose": 400.0
+        "maxPerDose": 400.0,
+        "maxPerDay": 400.0
       },
       "indications": [
         {
@@ -2361,12 +2481,19 @@
       },
       "indications": [
         {
-          "label": "Standard",
+          "label": "Standard (40–60 mg/kg/day)",
           "mgPerKg": {
             "min": 40.0,
             "max": 60.0
           },
           "default": true
+        },
+        {
+          "label": "Meningitis/CNS (60 mg/kg/day — specialist)",
+          "mgPerKg": {
+            "min": 60.0
+          },
+          "default": false
         }
       ],
       "source": {
@@ -2447,7 +2574,8 @@
           8
         ],
         "defaultInterval": 8,
-        "maxPerDose": 8.0
+        "maxPerDose": 8.0,
+        "maxPerDay": 24.0
       },
       "indications": [
         {

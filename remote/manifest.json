@@ -1,8 +1,8 @@
 {
-  "datasetVersion": "2026.12.15",
-  "sha256": "604342fb7e388aab1e471b81032cc994bfaa24ad533e8c7931908e6f9cb7dfaf",
+  "datasetVersion": "2026.12.16",
+  "sha256": "846738652dd90acfaffebe09c79bd796580c513cb56821c11fef868087926a09",
   "url": "https://raw.githubusercontent.com/shayar-ghafour/KiddoDoses/master/remote/drugs.json",
-  "size": 66564,
+  "size": 70461,
   "minAppSchema": 1,
-  "changelog": "Medscape verification: fix cefotaxime 200-400 to 50-200, calcium 50-100 to 100-200, salbutamol 0.4-0.8 to 0.3-0.6, ampicillin single to 100-200 range, allermine 1.0 to 0.8 with max 5, add q6h/q8h intervals, split indications, fill notes"
+  "changelog": "Round2 enrichment: erythromycin 50 to 30-50 + severe indication, azithromycin 5-12 with Day1/Days2-5/pharyngitis, bactrim/vanco/dexon/hc indications, ponstan mg max + maxPerDose 250, intervals for aminophylline/phenytoin/ampicillin, maxPerDay caps for 30+ entries"
 }
