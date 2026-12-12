@@ -128,7 +128,7 @@ def feature_graphic(path):
     d = ImageDraw.Draw(img)
     d.text((432, 150), "KiddoDose", font=f(88, "Bold"), fill=(255, 255, 255))
     d.text((436, 258), "Pediatric dosing for the ward", font=f(38, "Regular"), fill=(198, 240, 233))
-    d.text((436, 320), "64 drugs  ·  ml + mg  ·  offline", font=f(32, "Medium"), fill=(150, 219, 209))
+    d.text((436, 320), "56 drugs  ·  ml + mg  ·  offline", font=f(32, "Medium"), fill=(150, 219, 209))
     img.convert("RGB").save(path, quality=95)
 
 

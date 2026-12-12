@@ -54,7 +54,7 @@ fields — those are not visible on the product page.
   tablet, 142 px on iPad.
 - Device frame: dark `#0C1A18`, 1.7 % bezel, Dynamic Island drawn on the iPhone frame, punch-hole
   camera on the Android frame.
-- Badges: `64 drugs` · `Works offline` · `ml + mg` — all verifiable in the build.
+- Badges: `56 drugs` · `Works offline` · `ml + mg` — all verifiable in the build.
 
 ## Regenerating after a UI change
 

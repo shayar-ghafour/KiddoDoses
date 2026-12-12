@@ -15,11 +15,14 @@ import okio.ByteString.Companion.toByteString
 const val APP_DATASET_SCHEMA = 1
 
 /**
- * Remote host for manifest.json — unset until Shayar picks one (plan §10.3,
- * recommendation: Supabase Storage bucket with a versioned path). While blank,
- * update checks report [UpdateOutcome.NotConfigured] and never touch the network.
+ * Remote host for manifest.json: the public KiddoDoses GitHub repo, raw file
+ * serving (plan §10.3, decided: GitHub). Staged with tools/make_manifest.py
+ * and uploaded to remote/. NOTE: this must be the manifest, not drugs.json —
+ * pointing it at the dataset produces "bad manifest: fields [sha256, url,
+ * size] are required". If blank, checks report [UpdateOutcome.NotConfigured].
  */
-const val DEFAULT_MANIFEST_URL = ""
+const val DEFAULT_MANIFEST_URL =
+    "https://raw.githubusercontent.com/shayar-ghafour/KiddoDoses/master/remote/manifest.json"
 
 /** Shared HttpClient; the engine (OkHttp/Darwin) resolves per platform from Gradle. */
 fun createHttpClient(): HttpClient = HttpClient {}

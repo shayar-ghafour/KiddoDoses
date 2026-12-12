@@ -258,6 +258,33 @@ class RemoteUpdateTest {
     }
 
     @Test
+    fun check_manifestShapedLikeDataset_isRejectedNotCrashing() = runTest {
+        val store = FakeStore()
+        store.row = StoredDataset(oldJson, "2026.12.12", 0L, "")
+        // Regression: the manifest URL once pointed at drugs.json itself.
+        // Missing sha256/url/size must reject cleanly and keep the dataset.
+        val client = HttpClient(MockEngine) {
+            engine {
+                addHandler { request ->
+                    when (request.url.encodedPath) {
+                        "/manifest.json" -> respond(oldJson)
+                        else -> error("unexpected request ${request.url}")
+                    }
+                }
+            }
+        }
+        val u = DatasetUpdater(client, store,
+            manifestUrl = "https://example.com/manifest.json",
+            bundledLoader = { parseDataset(oldJson) })
+        u.loadInitial()
+
+        val outcome = u.checkForUpdates()
+        assertTrue(outcome is UpdateOutcome.Rejected)
+        assertTrue(outcome.reason.contains("bad manifest"))
+        assertEquals("2026.12.12", u.dataset.value?.datasetVersion)
+    }
+
+    @Test
     fun check_blankManifestUrl_reportsNotConfigured() = runTest {
         val store = FakeStore()
         val exploding = HttpClient(MockEngine) {

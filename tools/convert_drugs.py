@@ -3,7 +3,7 @@
 
 Default (Phase 2): corrected dataset per plan §9 — PER_DAY daily totals with corrected
 values, fixed concentrations, contiguous age bands, 7 proprietary tonics + sefarin_125
-removed (56 entries). Needs Shayar's sign-off per §10 (removals + store-copy count).
+removed (56 entries, Shayar-approved §10).
 
     python3 tools/convert_drugs.py
 
@@ -31,7 +31,7 @@ DEFAULT_OUT = REPO_ROOT / "shared/src/commonMain/composeResources/files/drugs.js
 # Age dosing is kept only for these four syrups (plan 5.3).
 KEEP_AGE_BANDS = {"zinc_10", "chlorpheneramine", "desloratidne", "loratidine"}
 
-# Plan §10: recommended removals (need Shayar's approval). Tonics carry no dose and
+# Plan §10: approved removals. Tonics carry no dose and
 # `1 bottle / 1 bottle` concentrations the schema rejects; sefarin duplicates keflex_125.
 REMOVE_IDS = {
     "bonnisan", "bronquium", "coldin", "colic_ez", "prospan", "solvodin", "tussilet",
@@ -537,7 +537,7 @@ def main() -> int:
     if args.phase1:
         print("active entries: 64 (commented adol_120 excluded)")
     else:
-        print(f"active entries: {len(drugs)} (7 tonics + sefarin_125 removed pending approval)")
+        print(f"active entries: {len(drugs)} (7 tonics + sefarin_125 removed)")
     return 0
 
 

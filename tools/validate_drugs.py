@@ -2,8 +2,8 @@
 """Validate drugs.json: schema (§3.1) + clinical lint (§8). Blocking in CI.
 
 Exit 0 when valid, non-zero with human-readable errors otherwise.
-Known Phase-1 legacy exception: the keflex_125/sefarin_125 generic+concentration
-duplicate warns (instead of failing) pending Shayar's removal approval (§10.2).
+The keflex_125/sefarin_125 legacy duplicate pair is kept as a warn-level guard
+(sefarin_125 was removed, Shayar-approved §10.2); it re-fires only on regress.
 """
 from __future__ import annotations
 
@@ -107,7 +107,7 @@ def validate(dataset: dict) -> tuple[list[str], list[str]]:
                 if pair == LEGACY_DUPLICATE_PAIR:
                     warnings.append(
                         f"{where}: legacy duplicate generic+concentration with {other!r} "
-                        "(keflex_125/sefarin_125) — remove sefarin_125 pending approval (§10.2)"
+                        "(keflex_125/sefarin_125) — sefarin_125 was removed (§10.2)"
                     )
                 else:
                     fail(errors, f"{where}: duplicate generic+concentration with {other!r}")

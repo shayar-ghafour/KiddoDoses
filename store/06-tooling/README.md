@@ -85,7 +85,7 @@ All headlines and sub-lines live in the `jobs` list at the bottom of `gen.py`:
 dict(name="apple/iphone/01_home.png", shot=f"{SHOTS}/ios_home.png", canvas=IOS_PHONE,
      headline=["Doses at the", "bedside."],
      sub=["Enter the weight once — every drug on the", "list recalculates in ml and mg, live."],
-     badges=["64 drugs", "Works offline", "ml + mg"], ...)
+     badges=["56 drugs", "Works offline", "ml + mg"], ...)
 ```
 
 Line breaks are manual on purpose — automatic wrapping ruins the rhythm of a two-line headline.

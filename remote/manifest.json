@@ -1,0 +1,8 @@
+{
+  "datasetVersion": "2026.12.12",
+  "sha256": "4e7f38fbbac7ebcdd7ae51841c56cadf3ce547fbbbe42d5a217a8fe3258bc5fe",
+  "url": "https://raw.githubusercontent.com/shayar-ghafour/KiddoDoses/master/remote/drugs.json",
+  "size": 65555,
+  "minAppSchema": 1,
+  "changelog": "v2 dataset: daily totals, corrected doses, 56 drugs"
+}
