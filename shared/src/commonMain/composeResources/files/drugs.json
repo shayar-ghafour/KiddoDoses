@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "datasetVersion": "2026.12.18",
+  "datasetVersion": "2026.12.19",
   "generated": "2026-12-14",
   "drugs": [
     {
@@ -126,7 +126,6 @@
           "max": 75.0
         },
         "allowedIntervals": [
-          12,
           8,
           6,
           4
