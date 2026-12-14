@@ -1,8 +1,8 @@
 {
-  "datasetVersion": "2026.12.19",
-  "sha256": "6b49e9f0d664bbd566944727784cd2f129f862fc69173f1f75c0aa39cd6aa0a4",
+  "datasetVersion": "2026.12.20",
+  "sha256": "3a74847af53347f6d6072d6fbdbfa5e311739faea981cc4bc63cdbabd50bc801",
   "url": "https://raw.githubusercontent.com/shayar-ghafour/KiddoDoses/master/remote/drugs.json",
-  "size": 76518,
+  "size": 74595,
   "minAppSchema": 1,
-  "changelog": "adol_250: q12h interval removed, matching adol_125 (every 8/6/4 h)"
+  "changelog": "Nystatin removed until FIXED-basis builds ship; cefdinir Sifarin 7-14 mg/kg with indications; adol q12h intervals removed"
 }

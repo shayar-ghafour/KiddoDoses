@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "datasetVersion": "2026.12.19",
+  "datasetVersion": "2026.12.20",
   "generated": "2026-12-14",
   "drugs": [
     {
@@ -2296,66 +2296,6 @@
       },
       "notes": "Sedative/anticonvulsant. Seizure: IV 0.1 mg/kg vs IN/IM/buccal 0.2 mg/kg (max 10 mg/dose). Sedation IV 0.05–0.1 mg/kg (max 5 mg/dose). Monitor breathing — have resuscitation ready. Onset IV 2–3 min, IN ~10 min.",
       "dilution": "For infusion: add 1cc (5mg) to 49cc N.S → syringe pump"
-    },
-    {
-      "id": "nystatin",
-      "generic": "Nystatin",
-      "brand": null,
-      "category": "ANTIBIOTIC",
-      "form": "SUSPENSION",
-      "route": "Oral (swish & swallow)",
-      "frequency": "Every 6 hours",
-      "concentration": {
-        "amount": 100000.0,
-        "amountUnit": "unit",
-        "volume": 1.0,
-        "volumeUnit": "ml"
-      },
-      "dosing": {
-        "basis": "FIXED",
-        "mgPerKg": {
-          "min": 100000.0,
-          "max": 600000.0
-        },
-        "allowedIntervals": [
-          6,
-          8
-        ],
-        "defaultInterval": 6,
-        "maxPerDose": 600000.0
-      },
-      "indications": [
-        {
-          "label": "Premature infant",
-          "mgPerKg": {
-            "min": 100000.0
-          },
-          "default": true
-        },
-        {
-          "label": "Infant",
-          "mgPerKg": {
-            "min": 200000.0
-          },
-          "default": false
-        },
-        {
-          "label": "Children",
-          "mgPerKg": {
-            "min": 400000.0,
-            "max": 600000.0
-          },
-          "default": false
-        }
-      ],
-      "source": {
-        "title": "WHO Model Formulary for Children 2010",
-        "url": "https://iris.who.int/handle/10665/44309",
-        "reviewed": "2026-12-14",
-        "reviewer": "medic"
-      },
-      "notes": "Antifungal — candidiasis. Oropharyngeal (paint suspension into recesses of the mouth): premature infants 100,000 units q6h; infants 200,000 units q6h (100,000 units each side of mouth); children 400,000–600,000 units q6h — swish in mouth several minutes then swallow. Intestinal: tablets 500,000–1,000,000 units q8h; powder 1/8–1/4 teaspoonful in 1/2 cup water (500,000–1,000,000 units) q8h. Doses are fixed per age band — not weight-based. Continue ≥48 h after lesions clear (7–14 d total). Nothing by mouth for 30 min after a dose.",
-      "dilution": null
     },
     {
       "id": "paracetamol_amp",
