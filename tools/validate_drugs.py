@@ -17,7 +17,7 @@ DEFAULT_JSON = REPO_ROOT / "shared/src/commonMain/composeResources/files/drugs.j
 
 ALLOWED_AMOUNT_UNITS = {"mg", "g", "unit"}
 ALLOWED_VOLUME_UNITS = {"ml", "cc"}
-ALLOWED_BASIS = {"PER_DAY", "PER_DOSE"}
+ALLOWED_BASIS = {"PER_DAY", "PER_DOSE", "FIXED"}
 LEGACY_DUPLICATE_PAIR = frozenset({"keflex_125", "sefarin_125"})
 
 # Machine-readable audit: reference *daily* dose (mg/kg/day) per drug id.
@@ -120,7 +120,10 @@ def validate(dataset: dict) -> tuple[list[str], list[str]]:
         if dosing is not None:
             basis = dosing.get("basis")
             if basis not in ALLOWED_BASIS:
-                fail(errors, f"{where}: dosing.basis is required and must be PER_DAY or PER_DOSE (got {basis!r})")
+                fail(errors, f"{where}: dosing.basis is required and must be PER_DAY, PER_DOSE or FIXED (got {basis!r})")
+            # FIXED = an absolute amount each dose; an mg/kg figure there would be a typo.
+            if basis == "FIXED" and conc.get("amountUnit") != "unit":
+                fail(errors, f"{where}: FIXED basis entries must use unit-based concentrations")
             mg = dosing.get("mgPerKg") or {}
             try:
                 lo = float(mg.get("min"))

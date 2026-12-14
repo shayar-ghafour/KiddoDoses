@@ -29,4 +29,13 @@ class FormatTest {
     fun formatNumber_zero() {
         assertEquals("0", formatNumber(0.0))
     }
+
+    @Test
+    fun formatNumber_groupsThousands() {
+        assertEquals("1,000", formatNumber(1000.0))
+        assertEquals("100,000", formatNumber(100000.0))
+        assertEquals("600,000", formatNumber(600000.0))
+        assertEquals("2,400,000", formatNumber(2400000.0))
+        assertEquals("1,234.5", formatNumber(1234.5))
+    }
 }

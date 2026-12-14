@@ -14,6 +14,7 @@ import com.gibrsoz.kiddodose.data.models.Drug
  *   (anything else falls back to the default interval).
  * - PER_DAY: mgPerDose = selectedMgPerKg * weightKg / dosesPerDay (daily total constant).
  * - PER_DOSE: mgPerDose = selectedMgPerKg * weightKg (loading doses, PRN boluses).
+ * - FIXED: mgPerDose = selectedMgPerKg (absolute units each dose, weight ignored — nystatin).
  * - Three independent maxima, each reported distinctly via [CappedBy].
  */
 fun calculate(
@@ -27,7 +28,9 @@ fun calculate(
     if (mgPerMl <= 0.0) return DoseResult.EMPTY
 
     val weightDose = drug.weightDose ?: return DoseResult.EMPTY
-    if (weightKg == null || weightKg <= 0.0) return DoseResult.EMPTY
+    val kg = weightKg ?: 0.0
+    // A FIXED entry is an absolute dose per administration: weight is irrelevant.
+    if (drug.basis != DosingBasis.FIXED && kg <= 0.0) return DoseResult.EMPTY
 
     val selected = selectedMgPerKg ?: weightDose.minMgPerKg
     val requested = intervalHours ?: drug.defaultInterval
@@ -35,10 +38,10 @@ fun calculate(
     if (interval <= 0) return DoseResult.EMPTY
     val dosesPerDay = 24.0 / interval
 
-    var mgPerDose = if (drug.basis == DosingBasis.PER_DAY) {
-        selected * weightKg / dosesPerDay
-    } else {
-        selected * weightKg
+    var mgPerDose = when (drug.basis) {
+        DosingBasis.PER_DAY -> selected * kg / dosesPerDay
+        DosingBasis.FIXED -> selected
+        DosingBasis.PER_DOSE -> selected * kg
     }
     var cappedBy: CappedBy? = null
     drug.maxPerDose?.let { cap ->
@@ -58,7 +61,9 @@ fun calculate(
         }
     }
     drug.maxPerKgPerDay?.let { capPerKg ->
-        val cap = capPerKg * weightKg
+        // A per-kg ceiling is meaningless for an absolute (FIXED) dose.
+        if (drug.basis == DosingBasis.FIXED) return@let
+        val cap = capPerKg * kg
         if (mgPerDay > cap && (dailyCap == null || cap < dailyCap)) {
             dailyCap = cap
             dailyCapBy = CappedBy.PER_KG_PER_DAY

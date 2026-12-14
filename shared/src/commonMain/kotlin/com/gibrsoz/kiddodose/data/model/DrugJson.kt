@@ -41,6 +41,11 @@ data class ConcentrationDto(
 
 @Serializable
 data class DosingDto(
+    /**
+     * PER_DAY | PER_DOSE | FIXED.
+     * FIXED means the dose is an absolute amount each administration (e.g. nystatin's
+     * units) and [mgPerKg] holds that amount — it is never multiplied by weight.
+     */
     val basis: String,
     val mgPerKg: MgPerKgDto? = null,
     val allowedIntervals: List<Int> = emptyList(),

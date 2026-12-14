@@ -100,12 +100,12 @@ class CardLogicTest {
     fun capMessage_namesWhichBoundFired() {
         val perDose = weightDrug("a", 1.0, 2.0, maxPerDose = 1000.0)
         assertEquals(
-            "Capped at 1000 mg per dose",
+            "Capped at 1,000 mg per dose",
             capMessage(perDose, DoseResult(cappedBy = CappedBy.PER_DOSE))
         )
         val perDay = weightDrug("b", 1.0, 2.0, maxPerDay = 2000.0)
         assertEquals(
-            "Capped at 2000 mg/day",
+            "Capped at 2,000 mg/day",
             capMessage(perDay, DoseResult(cappedBy = CappedBy.PER_DAY))
         )
         val perKg = weightDrug("c", 1.0, 2.0, maxPerKgPerDay = 60.0)
@@ -157,5 +157,46 @@ class CardLogicTest {
         assertEquals("Once daily", frequencyLine(24))
         assertEquals("Every 8 hours · 3 doses/day", frequencyLine(8, 3.0))
         assertEquals("Every 8 hours", frequencyLine(8, null))
+    }
+
+    // FIXED basis: absolute units each dose (nystatin)
+
+    @Test
+    fun doseUnit_readsConcentrationUnit() {
+        assertEquals("mg", doseUnit(weightDrug("amoxil", 20.0, 45.0)))
+        val nystatin = weightDrug("nystatin", 100000.0, 600000.0, basis = DosingBasis.FIXED)
+            .copy(concentrations = listOf(Concentration(100000.0, "unit", 1.0, "ml")))
+        assertEquals("units", doseUnit(nystatin))
+    }
+
+    @Test
+    fun basisLine_fixed_isNotWeightBased() {
+        val drug = weightDrug("nystatin", 100000.0, 600000.0, basis = DosingBasis.FIXED,
+            intervals = listOf(6, 8))
+            .copy(concentrations = listOf(Concentration(100000.0, "unit", 1.0, "ml")))
+        assertEquals(
+            "200,000 units each dose · fixed, not weight-based",
+            basisLine(drug, selectedMgPerKg = 200000.0, intervalHours = 6)
+        )
+    }
+
+    @Test
+    fun sliderBound_fixed_keepsFullRangeWhateverTheWeight() {
+        val drug = weightDrug("nystatin", 100000.0, 600000.0, basis = DosingBasis.FIXED,
+            maxPerDose = 600000.0)
+        // A per-dose cap must not shrink an absolute range, however heavy the child.
+        assertEquals(600000.0, sliderUpperBound(drug, weightKg = 40.0, intervalHours = 6) ?: Double.NaN,
+            absoluteTolerance = 1e-9)
+    }
+
+    @Test
+    fun capMessage_usesUnitsForUnitBasedDrugs() {
+        val drug = weightDrug("nystatin", 100000.0, 600000.0, basis = DosingBasis.FIXED,
+            maxPerDose = 600000.0)
+            .copy(concentrations = listOf(Concentration(100000.0, "unit", 1.0, "ml")))
+        assertEquals(
+            "Capped at 600,000 units per dose",
+            capMessage(drug, DoseResult(cappedBy = CappedBy.PER_DOSE))
+        )
     }
 }

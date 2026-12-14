@@ -96,7 +96,7 @@ fun DrugCard(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
-                    CollapsedDose(summary, drug.concentrations.firstOrNull()?.display)
+                    CollapsedDose(summary, drug.concentrations.firstOrNull()?.display, doseUnit(drug))
                     Text(
                         text = scheduleLine(drug),
                         style = MaterialTheme.typography.bodySmall,
@@ -124,7 +124,7 @@ fun DrugCard(
 }
 
 @Composable
-private fun CollapsedDose(result: DoseResult, concDisplay: String?) {
+private fun CollapsedDose(result: DoseResult, concDisplay: String?, unit: String = "mg") {
     val mg = result.totalMg
     if (result == DoseResult.EMPTY || mg == null) {
         Text(
@@ -144,7 +144,7 @@ private fun CollapsedDose(result: DoseResult, concDisplay: String?) {
             color = MaterialTheme.colorScheme.primary
         )
         Text(
-            text = "(${formatNumber(mg)} mg" + (if (concDisplay != null) " · $concDisplay" else "") + ")",
+            text = "(${formatNumber(mg)} $unit" + (if (concDisplay != null) " · $concDisplay" else "") + ")",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -275,12 +275,12 @@ private fun ResultHero(drug: Drug, result: DoseResult, weightKg: Double) {
                 )
                 val conc = drug.concentrations.firstOrNull()?.display
                 Text(
-                    text = "= ${formatNumber(mg)} mg" + (if (conc != null) " ($conc)" else ""),
+                    text = "= ${formatNumber(mg)} ${doseUnit(drug)}" + (if (conc != null) " ($conc)" else ""),
                     style = MaterialTheme.typography.bodyMedium
                 )
                 if (result.basis == DosingBasis.PER_DAY && result.mgPerDay != null) {
                     val perDay = result.mgPerDay
-                    var line = "${formatNumber(perDay)} mg per day"
+                    var line = "${formatNumber(perDay)} ${doseUnit(drug)} per day"
                     drug.maxPerKgPerDay?.let { max ->
                         if (weightKg > 0.0) {
                             val pct = dailyPercentOfMax(perDay, weightKg, max)
@@ -442,8 +442,12 @@ private fun NoteText(drug: Drug) {
 }
 
 private fun doseSliderLabel(drug: Drug, selected: Double): String {
-    val unit = if (drug.basis == DosingBasis.PER_DAY) "mg/kg/day" else "mg/kg each dose"
-    return "${formatNumber(selected)} $unit"
+    val unit = doseUnit(drug)
+    return when (drug.basis) {
+        DosingBasis.FIXED -> "${formatNumber(selected)} $unit each dose"
+        DosingBasis.PER_DAY -> "${formatNumber(selected)} $unit/kg/day"
+        DosingBasis.PER_DOSE -> "${formatNumber(selected)} $unit/kg each dose"
+    }
 }
 
 private fun indicationStopLabel(label: String, min: Double, max: Double?): String {
@@ -453,8 +457,8 @@ private fun indicationStopLabel(label: String, min: Double, max: Double?): Strin
 
 private fun maxDoseLine(drug: Drug): String? {
     val parts = mutableListOf<String>()
-    drug.maxPerDose?.let { parts += "${formatNumber(it)} mg each dose" }
-    drug.maxPerDay?.let { parts += "${formatNumber(it)} mg per day" }
+    drug.maxPerDose?.let { parts += "${formatNumber(it)} ${doseUnit(drug)} each dose" }
+    drug.maxPerDay?.let { parts += "${formatNumber(it)} ${doseUnit(drug)} per day" }
     drug.maxPerKgPerDay?.let { parts += "${formatNumber(it)} mg/kg/day" }
     if (parts.isEmpty()) {
         drug.maxDoseMg?.let { parts += "${formatNumber(it)} mg" }
@@ -498,13 +502,13 @@ private fun copyText(drug: Drug, result: DoseResult): String {
     val mg = result.totalMg
     val conc = drug.concentrations.firstOrNull()?.display
     val doseLine = if (result == DoseResult.EMPTY || mg == null) "No dose calculated"
-    else "Give ${formatNumber(result.volumeMl)} ml (${formatNumber(mg)} mg)" +
+    else "Give ${formatNumber(result.volumeMl)} ml (${formatNumber(mg)} ${doseUnit(drug)})" +
         (if (conc != null) " [$conc]" else "")
     return buildString {
         appendLine(drug.fullName)
         appendLine("Dose: $doseLine")
         if (result.basis != null && result.mgPerDay != null) {
-            appendLine("Per day: ${formatNumber(result.mgPerDay)} mg")
+            appendLine("Per day: ${formatNumber(result.mgPerDay)} ${doseUnit(drug)}")
         }
         result.cappedBy?.let {
             val cap = when (it) {

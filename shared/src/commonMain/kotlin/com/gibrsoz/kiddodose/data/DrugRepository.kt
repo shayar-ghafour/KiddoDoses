@@ -26,6 +26,7 @@ fun DrugDto.toDomain(): Drug {
     val weightDose = dosing?.mgPerKg?.let { WeightDose(it.min, it.max) }
     val basis = when (dosing?.basis) {
         "PER_DAY" -> DosingBasis.PER_DAY
+        "FIXED" -> DosingBasis.FIXED
         else -> DosingBasis.PER_DOSE
     }
     val intervals = dosing?.allowedIntervals?.takeIf { it.isNotEmpty() } ?: listOf(24)

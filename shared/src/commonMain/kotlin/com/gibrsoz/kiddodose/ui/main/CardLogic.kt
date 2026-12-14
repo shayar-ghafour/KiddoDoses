@@ -13,16 +13,24 @@ import kotlin.math.roundToInt
  */
 internal fun basisLine(drug: Drug, selectedMgPerKg: Double, intervalHours: Int): String? {
     if (drug.weightDose == null) return null
-    return if (drug.basis == DosingBasis.PER_DAY) {
-        val dosesPerDay = 24.0 / intervalHours
-        val perDosePerKg = selectedMgPerKg * intervalHours / 24.0
-        "${formatNumber(selectedMgPerKg)} mg/kg a day ÷ " +
-            "${formatNumber(dosesPerDay)} doses (every $intervalHours h) = " +
-            "${formatNumber(perDosePerKg)} mg/kg each dose"
-    } else {
-        "${formatNumber(selectedMgPerKg)} mg/kg each dose · no daily total"
+    val unit = doseUnit(drug)
+    return when (drug.basis) {
+        DosingBasis.FIXED ->
+            "${formatNumber(selectedMgPerKg)} $unit each dose · fixed, not weight-based"
+        DosingBasis.PER_DAY -> {
+            val dosesPerDay = 24.0 / intervalHours
+            val perDosePerKg = selectedMgPerKg * intervalHours / 24.0
+            "${formatNumber(selectedMgPerKg)} mg/kg a day ÷ " +
+                "${formatNumber(dosesPerDay)} doses (every $intervalHours h) = " +
+                "${formatNumber(perDosePerKg)} mg/kg each dose"
+        }
+        DosingBasis.PER_DOSE -> "${formatNumber(selectedMgPerKg)} mg/kg each dose · no daily total"
     }
 }
+
+/** Display unit for a dose figure — "units" for unit-based concentrations, else "mg". */
+internal fun doseUnit(drug: Drug): String =
+    if (drug.concentrations.firstOrNull()?.unit == "unit") "units" else "mg"
 
 /**
  * Decimal-slip heuristic (§6.6): 7.5 typed as 75. Returns the candidate intended
@@ -36,9 +44,10 @@ internal fun slipAlternative(weightKg: Double): Double? {
 
 /** Specific cap messaging (§6.5): which bound fired and at what value. */
 internal fun capMessage(drug: Drug, result: DoseResult): String? = when (result.cappedBy) {
-    CappedBy.PER_DOSE -> drug.maxPerDose?.let { "Capped at ${formatNumber(it)} mg per dose" }
-    CappedBy.PER_DAY -> drug.maxPerDay?.let { "Capped at ${formatNumber(it)} mg/day" }
-    CappedBy.PER_KG_PER_DAY -> drug.maxPerKgPerDay?.let { "Capped at ${formatNumber(it)} mg/kg/day" }
+    CappedBy.PER_DOSE -> drug.maxPerDose?.let { "Capped at ${formatNumber(it)} ${doseUnit(drug)} per dose" }
+    CappedBy.PER_DAY -> drug.maxPerDay?.let { "Capped at ${formatNumber(it)} ${doseUnit(drug)}/day" }
+    CappedBy.PER_KG_PER_DAY ->
+        drug.maxPerKgPerDay?.let { "Capped at ${formatNumber(it)} ${doseUnit(drug)}/kg/day" }
     null -> null
 }
 
@@ -59,6 +68,8 @@ const val DOSE_SLIDER_STEP = 5.0
 internal fun sliderUpperBound(drug: Drug, weightKg: Double, intervalHours: Int): Double? {
     val range = drug.weightDose ?: return null
     val top = range.maxMgPerKg ?: range.minMgPerKg
+    // An absolute (FIXED) dose does not scale with weight, so no cap can shrink the range.
+    if (drug.basis == DosingBasis.FIXED) return top
     val cap = drug.maxPerDose ?: return top
     if (weightKg <= 0.0 || intervalHours <= 0) return top
     val dosesPerDay = 24.0 / intervalHours

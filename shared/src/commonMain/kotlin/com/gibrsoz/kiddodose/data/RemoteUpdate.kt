@@ -175,8 +175,12 @@ fun validateDatasetJson(json: String, appSchema: Int = APP_DATASET_SCHEMA): List
         }
         val dosing = d.dosing
         if (dosing != null) {
-            if (dosing.basis != "PER_DAY" && dosing.basis != "PER_DOSE") {
-                errors += "$where: dosing.basis is required and must be PER_DAY or PER_DOSE"
+            if (dosing.basis != "PER_DAY" && dosing.basis != "PER_DOSE" && dosing.basis != "FIXED") {
+                errors += "$where: dosing.basis is required and must be PER_DAY, PER_DOSE or FIXED"
+            }
+            // An absolute (FIXED) dose is quoted in units — never a mg/kg figure.
+            if (dosing.basis == "FIXED" && conc.amountUnit != "unit") {
+                errors += "$where: FIXED basis entries must use unit-based concentrations"
             }
             val mg = dosing.mgPerKg
             if (mg == null) {

@@ -23,10 +23,17 @@ enum class DosingType(val label: String) {
     FIXED("Fixed dose")
 }
 
-/** Whether the mg/kg figure is a daily total or a per-administration dose. */
+/** Whether the mg/kg figure is a daily total, a per-administration dose, or an absolute dose. */
 enum class DosingBasis {
+    /** Range is mg/kg/day; the daily total is split by the interval. */
     PER_DAY,
-    PER_DOSE
+    /** Range is mg/kg each dose; totals scale with weight. */
+    PER_DOSE,
+    /**
+     * Range is an absolute amount each dose (units or mg) and is never multiplied
+     * by weight — age-banded drugs such as nystatin. See [Drug.weightDose] for the range.
+     */
+    FIXED
 }
 
 /** Which maximum bound fired during calculation, if any. */

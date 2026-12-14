@@ -1,8 +1,8 @@
 {
-  "datasetVersion": "2026.12.17",
-  "sha256": "7e0f5739ad18618bd43a7fd30027df364013568621c69e0709aeab2659d0fcfc",
+  "datasetVersion": "2026.12.18",
+  "sha256": "cae3eaf4af88f52d3481a88426563f34008000abc8637661652c7c09c459f892",
   "url": "https://raw.githubusercontent.com/shayar-ghafour/KiddoDoses/master/remote/drugs.json",
-  "size": 74771,
+  "size": 76532,
   "minAppSchema": 1,
-  "changelog": "Adds cefdinir 125 mg/5 mL and 250 mg/5 mL suspensions; expands nystatin (oropharyngeal + intestinal candidiasis dosing, oral tablet 500,000 units)"
+  "changelog": "Cefdinir: brand Sifarin, 7-14 mg/kg per dose with diseases as indications; nystatin: fixed 100,000-600,000 unit bands (premature/infant/children); adol_125: q12h interval removed"
 }

@@ -201,6 +201,73 @@ class CalculatorTest {
         assertTrue(calculate(drug, weightKg = 10.0) == DoseResult.EMPTY)
     }
 
+    // FIXED basis (§ engine v2): an absolute dose per administration, never scaled by weight.
+
+    @Test
+    fun fixedBasis_isIndependentOfWeight() {
+        // Nystatin-like: 200,000 units each dose at 1 kg, 4 kg and 30 kg -> same dose, 2 mL.
+        val drug = weightDrug(
+            "nystatin", 100000.0, 600000.0, basis = DosingBasis.FIXED,
+            intervals = listOf(6, 8), concAmount = 100000.0, concUnit = "unit", concVolume = 1.0,
+            maxPerDose = 600000.0
+        )
+        for (kg in listOf(1.0, 4.0, 30.0)) {
+            val r = calculate(drug, weightKg = kg, selectedMgPerKg = 200000.0, intervalHours = 6)
+            assertEquals(DosingBasis.FIXED, r.basis)
+            assertEquals(200000.0, r.mgPerDose ?: Double.NaN, absoluteTolerance = 1e-9)
+            assertEquals(2.0, r.volumeMl, absoluteTolerance = 1e-9)
+            assertEquals(4.0, r.dosesPerDay ?: Double.NaN, absoluteTolerance = 1e-9)
+            assertEquals(800000.0, r.mgPerDay ?: Double.NaN, absoluteTolerance = 1e-9)
+            assertNull(r.cappedBy)
+        }
+    }
+
+    @Test
+    fun fixedBasis_doesNotNeedWeight() {
+        val drug = weightDrug(
+            "nystatin", 100000.0, null, basis = DosingBasis.FIXED,
+            intervals = listOf(6), concAmount = 100000.0, concUnit = "unit", concVolume = 1.0
+        )
+        val r = calculate(drug, weightKg = null, selectedMgPerKg = 100000.0, intervalHours = 6)
+        assertEquals(1.0, r.volumeMl, absoluteTolerance = 1e-9)
+    }
+
+    @Test
+    fun fixedBasis_stillHonoursPerDoseCap() {
+        val drug = weightDrug(
+            "nystatin", 100000.0, 600000.0, basis = DosingBasis.FIXED,
+            intervals = listOf(6), concAmount = 100000.0, concUnit = "unit", concVolume = 1.0,
+            maxPerDose = 600000.0
+        )
+        val r = calculate(drug, weightKg = 10.0, selectedMgPerKg = 800000.0, intervalHours = 6)
+        assertEquals(600000.0, r.mgPerDose ?: Double.NaN, absoluteTolerance = 1e-9)
+        assertEquals(6.0, r.volumeMl, absoluteTolerance = 1e-9)
+        assertEquals(CappedBy.PER_DOSE, r.cappedBy)
+    }
+
+    @Test
+    fun perDose_maxPerKgPerDay_keepsDailyTotalAtReference() {
+        // Cefdinir: 7 mg/kg q12h and 14 mg/kg q24h are the same 14 mg/kg/day.
+        // The per-kg ceiling must collapse a mis-paired slider/interval onto it.
+        val drug = weightDrug(
+            "cefdinir", 7.0, 14.0, basis = DosingBasis.PER_DOSE, intervals = listOf(12, 24),
+            maxPerDose = 600.0, maxPerDay = 600.0, maxPerKgPerDay = 14.0,
+            concAmount = 250.0, concVolume = 5.0
+        )
+        // 10 kg, slider at the 14 stop but q12h selected -> 7 mg/kg each dose, not 14.
+        val mispaired = calculate(drug, weightKg = 10.0, selectedMgPerKg = 14.0, intervalHours = 12)
+        assertEquals(70.0, mispaired.mgPerDose ?: Double.NaN, absoluteTolerance = 1e-9)
+        assertEquals(140.0, mispaired.mgPerDay ?: Double.NaN, absoluteTolerance = 1e-9)
+        assertEquals(CappedBy.PER_KG_PER_DAY, mispaired.cappedBy)
+        // 10 kg, 14 mg/kg once daily -> 140 mg in one dose.
+        val onceDaily = calculate(drug, weightKg = 10.0, selectedMgPerKg = 14.0, intervalHours = 24)
+        assertEquals(140.0, onceDaily.mgPerDose ?: Double.NaN, absoluteTolerance = 1e-9)
+        // 50 kg q12h -> 300 mg each dose (the >43 kg label dose).
+        val big = calculate(drug, weightKg = 50.0, selectedMgPerKg = 7.0, intervalHours = 12)
+        assertEquals(300.0, big.mgPerDose ?: Double.NaN, absoluteTolerance = 1e-9)
+        assertEquals(600.0, big.mgPerDay ?: Double.NaN, absoluteTolerance = 1e-9)
+    }
+
     @Test
     fun zeroAmountConcentration_returnsEmpty() {
         val drug = Drug(
