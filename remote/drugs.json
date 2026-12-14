@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "datasetVersion": "2026.12.16",
-  "generated": "2026-12-12",
+  "datasetVersion": "2026.12.17",
+  "generated": "2026-12-14",
   "drugs": [
     {
       "id": "acyclovir",
@@ -1100,6 +1100,96 @@
       "dilution": "Dilute in D5W or N.S. Infuse slowly over 10-20 min."
     },
     {
+      "id": "cefdinir_125",
+      "generic": "Cefdinir",
+      "brand": "Omnicef",
+      "category": "ANTIBIOTIC",
+      "form": "SUSPENSION",
+      "route": "Oral",
+      "frequency": "Every 12 hours",
+      "concentration": {
+        "amount": 125.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 14.0
+        },
+        "allowedIntervals": [
+          12,
+          24
+        ],
+        "defaultInterval": 12,
+        "maxPerDose": 600.0,
+        "maxPerDay": 600.0
+      },
+      "indications": [
+        {
+          "label": "6 mo–12 y: 7 mg/kg q12h or 14 mg/kg q24h",
+          "mgPerKg": {
+            "min": 14.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "FDA prescribing information via DailyMed (cefdinir)",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query=cefdinir",
+        "reviewed": "2026-12-14",
+        "reviewer": "medic"
+      },
+      "notes": "Third-generation cephalosporin. AOM, pharyngitis/tonsillitis, acute maxillary sinusitis (H influenzae incl. beta-lactamase strains, S pneumoniae penicillin-susceptible, M catarrhalis): 6 mo–12 y 7 mg/kg/dose q12h ×5–10 d or 14 mg/kg q24h ×10 d; >12 y or >43 kg 300 mg q12h or 600 mg q24h. Safety and efficacy not established <6 mo. Give with or without food; shake well. Reconstituted suspension: use within 10 d at room temperature. May cause reddish stools if given with iron.",
+      "dilution": null
+    },
+    {
+      "id": "cefdinir_250",
+      "generic": "Cefdinir",
+      "brand": "Omnicef",
+      "category": "ANTIBIOTIC",
+      "form": "SUSPENSION",
+      "route": "Oral",
+      "frequency": "Every 12 hours",
+      "concentration": {
+        "amount": 250.0,
+        "amountUnit": "mg",
+        "volume": 5.0,
+        "volumeUnit": "ml"
+      },
+      "dosing": {
+        "basis": "PER_DAY",
+        "mgPerKg": {
+          "min": 14.0
+        },
+        "allowedIntervals": [
+          12,
+          24
+        ],
+        "defaultInterval": 12,
+        "maxPerDose": 600.0,
+        "maxPerDay": 600.0
+      },
+      "indications": [
+        {
+          "label": "6 mo–12 y: 7 mg/kg q12h or 14 mg/kg q24h",
+          "mgPerKg": {
+            "min": 14.0
+          },
+          "default": true
+        }
+      ],
+      "source": {
+        "title": "FDA prescribing information via DailyMed (cefdinir)",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query=cefdinir",
+        "reviewed": "2026-12-14",
+        "reviewer": "medic"
+      },
+      "notes": "Third-generation cephalosporin. AOM, pharyngitis/tonsillitis, acute maxillary sinusitis (H influenzae incl. beta-lactamase strains, S pneumoniae penicillin-susceptible, M catarrhalis): 6 mo–12 y 7 mg/kg/dose q12h ×5–10 d or 14 mg/kg q24h ×10 d; >12 y or >43 kg 300 mg q12h or 600 mg q24h. Safety and efficacy not established <6 mo. Give with or without food; shake well. Reconstituted suspension: use within 10 d at room temperature. May cause reddish stools if given with iron.",
+      "dilution": null
+    },
+    {
       "id": "cefodox",
       "generic": "Cefpodoxime",
       "brand": "Cefodox",
@@ -2190,10 +2280,10 @@
       "source": {
         "title": "WHO Model Formulary for Children 2010",
         "url": "https://iris.who.int/handle/10665/44309",
-        "reviewed": "2026-12-12",
+        "reviewed": "2026-12-14",
         "reviewer": "medic"
       },
-      "notes": "Antifungal — oral thrush. 100,000 units/mL: premature <1 mo 1 mL QID; infant 2 mL QID (1 mL each side); child 4–6 mL QID. Swish/retain 30s then swallow. Continue ≥48h after cure (7–14d total). Do not eat/drink 30 min after.",
+      "notes": "Antifungal — candidiasis. Oropharyngeal (paint suspension into recesses of the mouth): premature infants 100,000 units q6h; infants 200,000 units q6h (100,000 units each side of mouth); children 400,000–600,000 units q6h — swish in mouth several minutes then swallow. Intestinal: tablets 500,000–1,000,000 units q8h; powder 1/8–1/4 teaspoonful in 1/2 cup water (500,000–1,000,000 units) q8h. Forms: oral suspension 100,000 units/mL; oral tablet 500,000 units. Continue ≥48 h after lesions clear (7–14 d total). Nothing by mouth for 30 min after a dose.",
       "dilution": null
     },
     {
@@ -2602,6 +2692,7 @@
           "max": 0.15
         },
         "allowedIntervals": [
+          6,
           8
         ],
         "defaultInterval": 8,

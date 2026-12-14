@@ -1,8 +1,8 @@
 {
-  "datasetVersion": "2026.12.16",
-  "sha256": "41758bc5844507323095ef64e46097bfb5e7a27935091b0dd74ab2155a8a37db",
+  "datasetVersion": "2026.12.17",
+  "sha256": "7e0f5739ad18618bd43a7fd30027df364013568621c69e0709aeab2659d0fcfc",
   "url": "https://raw.githubusercontent.com/shayar-ghafour/KiddoDoses/master/remote/drugs.json",
-  "size": 71215,
+  "size": 74771,
   "minAppSchema": 1,
-  "changelog": ""
+  "changelog": "Adds cefdinir 125 mg/5 mL and 250 mg/5 mL suspensions; expands nystatin (oropharyngeal + intestinal candidiasis dosing, oral tablet 500,000 units)"
 }

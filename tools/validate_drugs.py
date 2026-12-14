@@ -37,6 +37,8 @@ REFERENCE_DAILY_MG_PER_KG: dict[str, dict] = {
     "coamoxiclav_312": {"min": 25.0, "max": 45.0},
     "coamoxiclav_457": {"min": 25.0, "max": 45.0},
     "ceftriaxone": {"min": 50.0, "max": 100.0},
+    "cefdinir_125": {"min": 14.0, "max": 14.0},
+    "cefdinir_250": {"min": 14.0, "max": 14.0},
     "suprax": {"min": 8.0, "max": 8.0},
     "amikacin_100": {"min": 15.0, "max": 20.0},
     "amikacin_500": {"min": 15.0, "max": 20.0},
